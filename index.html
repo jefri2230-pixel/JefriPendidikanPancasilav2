@@ -1,0 +1,2799 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Sejarah Lahirnya Pancasila - Kelas VII SMP</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins & Nunito -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- html2pdf untuk Unduh Hasil PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        indoRed: '#CE1126',
+                        indoDarkRed: '#9E0B1B',
+                        indoNavy: '#0F172A',
+                        indoBlue: '#1E3A8A',
+                        indoGold: '#F59E0B',
+                        indoLightGold: '#FEF3C7',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animations & Utility Styles */
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Poppins', sans-serif;
+        }
+        .page-transition {
+            animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+        .garuda-pattern {
+            background-image: radial-gradient(#F59E0B 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        /* Print Styles */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+            #print-area { box-shadow: none !important; border: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- GLOBAL NOTIFICATION TOAST -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- CUSTOM MODAL DIALOG (Pengganti alert/confirm) -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-t-4 border-indoRed transform transition-all scale-95 opacity-0" id="custom-modal-box">
+            <div class="flex items-center gap-3 mb-3">
+                <div id="modal-icon" class="w-10 h-10 rounded-full bg-red-100 text-indoRed flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+                <h3 id="modal-title" class="text-lg font-bold text-slate-800">Informasi</h3>
+            </div>
+            <p id="modal-message" class="text-slate-600 text-sm leading-relaxed mb-6">Pesan informasi di sini.</p>
+            <div class="flex justify-end gap-2" id="modal-actions">
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-indoNavy text-white font-semibold text-sm hover:bg-slate-800 transition">Mengerti</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOP NAVBAR (Tampil setelah login siswa) -->
+    <header id="main-navbar" class="hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('dashboard')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indoRed to-indoDarkRed text-white flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-shield-halved text-lg text-indoGold"></i>
+                </div>
+                <div>
+                    <span class="font-heading font-bold text-sm sm:text-base text-indoNavy block leading-tight">Sejarah Pancasila</span>
+                    <span class="text-xs text-slate-500 font-semibold">Pendidikan Pancasila • Kelas VII</span>
+                </div>
+            </div>
+
+            <!-- Progress & Student Badge -->
+            <div class="flex items-center gap-3 sm:gap-5">
+                <div class="hidden md:flex flex-col items-end">
+                    <div class="flex items-center gap-2 text-xs font-bold text-slate-600 mb-1">
+                        <span>Progres Belajar:</span>
+                        <span id="nav-progress-text" class="text-indoRed">0%</span>
+                    </div>
+                    <div class="w-36 h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="nav-progress-bar" class="h-full bg-gradient-to-r from-indoRed to-indoGold transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200">
+                    <div class="w-7 h-7 rounded-full bg-indoBlue text-white flex items-center justify-center text-xs font-bold">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <div class="text-xs pr-1">
+                        <p id="nav-student-name" class="font-bold text-slate-800 truncate max-w-[100px] sm:max-w-[140px]">Siswa</p>
+                        <p id="nav-student-class" class="text-[10px] text-slate-500 font-semibold">Kelas VII</p>
+                    </div>
+                </div>
+
+                <button onclick="navigateTo('dashboard')" title="Ke Dashboard" class="p-2.5 rounded-xl bg-slate-100 hover:bg-indoRed hover:text-white text-slate-700 transition">
+                    <i class="fa-solid fa-house"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main id="app-container" class="flex-grow flex flex-col">
+
+        <!-- ========================================================= -->
+        <!-- 1. HALAMAN PEMBUKA (COVER) -->
+        <!-- ========================================================= -->
+        <section id="view-cover" class="view-section min-h-screen bg-gradient-to-br from-indoNavy via-indoBlue to-indoDarkRed text-white flex flex-col justify-between relative overflow-hidden">
+            <!-- Dekorasi Latar -->
+            <div class="absolute inset-0 garuda-pattern opacity-10 pointer-events-none"></div>
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-indoRed/30 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-indoGold/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Top Bar Cover -->
+            <div class="relative z-10 max-w-7xl mx-auto w-full px-6 pt-6 flex justify-between items-center">
+                <div class="flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
+                    <span class="w-3 h-3 rounded-full bg-indoRed border border-white"></span>
+                    <span class="text-xs sm:text-sm font-bold tracking-wide">KURIKULUM MERDEKA • SMP KELAS VII</span>
+                </div>
+                <button onclick="navigateTo('admin-login')" class="text-xs sm:text-sm bg-white/10 hover:bg-white/20 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 transition flex items-center gap-2">
+                    <i class="fa-solid fa-chalkboard-user text-indoGold"></i>
+                    <span>Portal Guru</span>
+                </button>
+            </div>
+
+            <!-- Hero Content -->
+            <div class="relative z-10 max-w-6xl mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center my-auto">
+                <div class="lg:col-span-7 text-center lg:text-left page-transition">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-indoGold/20 border border-indoGold/40 text-indoGold text-xs font-extrabold uppercase tracking-wider mb-4">
+                        <i class="fa-solid fa-landmark"></i> Mata Pelajaran: Pendidikan Pancasila
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4 tracking-tight">
+                        PETUALANGAN SEJARAH <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-indoGold to-yellow-200">LAHIRNYA PANCASILA</span>
+                    </h1>
+                    <p class="text-base sm:text-xl text-slate-200 font-medium mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Menelusuri Jejak Sejarah Perumusan Dasar Negara Indonesia secara interaktif, mendalam, dan menyenangkan.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <button onclick="navigateTo('identity')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-indoRed to-red-600 hover:from-red-600 hover:to-indoRed text-white font-heading font-bold text-base sm:text-lg shadow-xl shadow-red-950/50 border-2 border-white/20 transform hover:-translate-y-1 transition-all flex items-center justify-center gap-3">
+                            <span>MULAI PETUALANGAN</span>
+                            <i class="fa-solid fa-arrow-right animate-bounce"></i>
+                        </button>
+                    </div>
+
+                    <!-- Highlights -->
+                    <div class="mt-10 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 pt-6 border-t border-white/15 text-center lg:text-left">
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-indoGold">5 Bab</p>
+                            <p class="text-xs text-slate-300">Materi Interaktif</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-indoGold">3 Game</p>
+                            <p class="text-xs text-slate-300">Edukasi Sejarah</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-indoGold">30 Soal</p>
+                            <p class="text-xs text-slate-300">Kuis & Evaluasi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ilustrasi Garuda & Perjuangan SVG -->
+                <div class="lg:col-span-5 flex justify-center items-center">
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96 animate-float">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-indoGold/30 to-indoRed/30 rounded-full blur-2xl"></div>
+                        <div class="relative w-full h-full bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 p-6 flex flex-col items-center justify-center shadow-2xl">
+                            <!-- Ornamen Perisai Pancasila SVG -->
+                            <svg viewBox="0 0 240 240" class="w-48 h-48 sm:w-60 sm:h-60 drop-shadow-2xl">
+                                <!-- Aura Lingkaran Emas -->
+                                <circle cx="120" cy="120" r="105" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/>
+                                <circle cx="120" cy="120" r="92" fill="rgba(255,255,255,0.06)" stroke="#FBBF24" stroke-width="1.5"/>
+                                <!-- Sayap Garuda Stylized -->
+                                <path d="M25 95 C45 75, 75 80, 90 105 C70 105, 50 110, 35 125 C55 122, 72 125, 88 135 C70 138, 55 145, 45 158 C65 152, 80 152, 92 158" fill="#F59E0B" opacity="0.9"/>
+                                <path d="M215 95 C195 75, 165 80, 150 105 C170 105, 190 110, 205 125 C185 122, 168 125, 152 135 C170 138, 185 145, 195 158 C175 152, 160 152, 148 158" fill="#F59E0B" opacity="0.9"/>
+                                <!-- Perisai Utama -->
+                                <path d="M85 65 L155 65 L155 125 C155 160, 120 182, 120 182 C120 182, 85 160, 85 125 Z" fill="#CE1126" stroke="#FBBF24" stroke-width="4"/>
+                                <!-- Kuadran Perisai -->
+                                <path d="M120 65 L155 65 L155 115 L120 115 Z" fill="#FFFFFF"/>
+                                <path d="M85 115 L120 115 L120 182 C120 182, 85 160, 85 125 Z" fill="#FFFFFF"/>
+                                <!-- Garis Khatulistiwa -->
+                                <line x1="85" y1="115" x2="155" y2="115" stroke="#0F172A" stroke-width="4"/>
+                                <line x1="120" y1="65" x2="120" y2="182" stroke="#0F172A" stroke-width="3"/>
+                                <!-- Perisai Tengah Bintang -->
+                                <rect x="106" y="101" width="28" height="28" rx="4" fill="#0F172A" stroke="#FBBF24" stroke-width="2.5"/>
+                                <polygon points="120,106 123,113 130,113 124,117 126,124 120,120 114,124 116,117 110,113 117,113" fill="#FBBF24"/>
+                                <!-- Pita Bhinneka Tunggal Ika -->
+                                <path d="M65 192 Q120 208 175 192 L170 206 Q120 220 70 206 Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2"/>
+                                <text x="120" y="203" font-size="8" font-weight="bold" text-anchor="middle" fill="#0F172A" font-family="Poppins">BHINNEKA TUNGGAL IKA</text>
+                            </svg>
+                            <div class="mt-3 text-center">
+                                <span class="px-3 py-1 rounded-full bg-indoRed text-white text-xs font-bold tracking-wider shadow">1 JUNI 1945 – 18 AGUSTUS 1945</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Cover -->
+            <div class="relative z-10 text-center pb-5 text-xs text-slate-300/80">
+                Media Pembelajaran Interaktif Pendidikan Pancasila • Capaian Pembelajaran: Memahami Sejarah Kelahiran Pancasila
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. HALAMAN IDENTITAS SISWA -->
+        <!-- ========================================================= -->
+        <section id="view-identity" class="view-section hidden min-h-screen bg-slate-100 flex items-center justify-center p-4">
+            <div class="max-w-lg w-full bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden page-transition">
+                <div class="bg-gradient-to-r from-indoRed to-indoDarkRed p-6 text-white text-center relative">
+                    <button onclick="navigateTo('cover')" class="absolute left-4 top-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md mx-auto flex items-center justify-center text-3xl text-indoGold mb-3 shadow-inner">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold">Identitas Peserta Didik</h2>
+                    <p class="text-xs sm:text-sm text-red-100 mt-1">Lengkapi data dirimu sebelum memulai petualangan sejarah!</p>
+                </div>
+
+                <form id="student-identity-form" onsubmit="handleStudentLogin(event)" class="p-6 sm:p-8 space-y-5">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1.5">Nama Lengkap <span class="text-indoRed">*</span></label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input type="text" id="input-nama" required placeholder="Contoh: Ahmad Rizky Pratama" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-indoRed focus:ring-2 focus:ring-red-200 outline-none text-sm font-semibold transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">Kelas <span class="text-indoRed">*</span></label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-school"></i>
+                                </span>
+                                <select id="input-kelas" required class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-indoRed focus:ring-2 focus:ring-red-200 outline-none text-sm font-semibold bg-white transition">
+                                    <option value="">-- Pilih Kelas --</option>
+                                    <option value="VII-A">Kelas VII-A</option>
+                                    <option value="VII-B">Kelas VII-B</option>
+                                    <option value="VII-C">Kelas VII-C</option>
+                                    <option value="VII-D">Kelas VII-D</option>
+                                    <option value="VII-E">Kelas VII-E</option>
+                                    <option value="VII-F">Kelas VII-F</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">Nomor Absen <span class="text-indoRed">*</span></label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-hashtag"></i>
+                                </span>
+                                <input type="number" id="input-absen" min="1" max="50" required placeholder="Contoh: 12" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-indoRed focus:ring-2 focus:ring-red-200 outline-none text-sm font-semibold transition">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex items-start gap-3">
+                        <i class="fa-solid fa-circle-info text-indoGold mt-0.5"></i>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Data identitas ini akan digunakan untuk mencatat progres belajar, skor game, nilai kuis, evaluasi akhir, serta laporan hasil belajar.
+                        </p>
+                    </div>
+
+                    <button type="submit" id="btn-start-study" class="w-full py-3.5 rounded-xl bg-indoNavy hover:bg-slate-800 text-white font-heading font-bold text-base shadow-lg transition flex items-center justify-center gap-2">
+                        <span>MULAI BELAJAR</span>
+                        <i class="fa-solid fa-rocket text-indoGold"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. DASHBOARD PEMBELAJARAN (12 MENU UTAMA) -->
+        <!-- ========================================================= -->
+        <section id="view-dashboard" class="view-section hidden max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 page-transition">
+            <!-- Welcome Banner -->
+            <div class="bg-gradient-to-r from-indoNavy via-indoBlue to-indoRed rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-8 relative overflow-hidden">
+                <div class="absolute right-0 top-0 h-full w-1/3 bg-white/5 skew-x-12 pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-indoGold text-xs font-bold mb-2">
+                            Selamat Datang di Pusat Belajar Interaktif
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold">Halo, <span id="dash-student-name" class="text-amber-300">Pelajar Pancasila</span>! 👋</h2>
+                        <p class="text-sm text-slate-200 mt-1 max-w-xl">
+                            Mari telusuri sejarah perumusan dasar negara Indonesia melalui 12 menu petualangan di bawah ini.
+                        </p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 min-w-[220px]">
+                        <div class="flex justify-between text-xs font-bold mb-1.5">
+                            <span>Progres Keseluruhan</span>
+                            <span id="dash-progress-pct" class="text-indoGold">0%</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-900/50 rounded-full overflow-hidden mb-2">
+                            <div id="dash-progress-bar" class="h-full bg-gradient-to-r from-indoGold to-amber-300 transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <p id="dash-progress-detail" class="text-[11px] text-slate-200">0 dari 5 Bab Materi Selesai</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid 12 Menu Pembelajaran -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="dashboard-menu-grid">
+                <!-- Menu 1: Petunjuk Penggunaan -->
+                <div onclick="navigateTo('guide')" class="group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-xl hover:border-indoRed transition-all cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-red-50 text-indoRed group-hover:bg-indoRed group-hover:text-white flex items-center justify-center text-xl mb-4 transition">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-400 uppercase">Menu 01</span>
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-indoRed transition">Petunjuk Penggunaan</h3>
+                        <p class="text-xs text-slate-500 mt-1">Panduan navigasi dan cara belajar menggunakan aplikasi.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indoRed">
+                        <span>Buka Panduan</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Menu 2: Tujuan Pembelajaran -->
+                <div onclick="navigateTo('objectives')" class="group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-xl hover:border-indoBlue transition-all cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-indoBlue group-hover:bg-indoBlue group-hover:text-white flex items-center justify-center text-xl mb-4 transition">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-400 uppercase">Menu 02</span>
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-indoBlue transition">Tujuan Pembelajaran</h3>
+                        <p class="text-xs text-slate-500 mt-1">Capaian pembelajaran dan 5 target kompetensi siswa.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indoBlue">
+                        <span>Lihat Target</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Menu 3: Peta Konsep -->
+                <div onclick="navigateTo('concept-map')" class="group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-xl hover:border-amber-500 transition-all cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center text-xl mb-4 transition">
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-400 uppercase">Menu 03</span>
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-amber-600 transition">Peta Konsep</h3>
+                        <p class="text-xs text-slate-500 mt-1">Alur pemikiran sejarah kelahiran Pancasila secara ringkas.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-amber-600">
+                        <span>Lihat Bagan</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Menu 4: Materi Pembelajaran -->
+                <div onclick="navigateTo('materials')" class="group bg-white rounded-2xl p-5 border-2 border-indoRed/30 shadow-md hover:shadow-xl hover:border-indoRed transition-all cursor-pointer flex flex-col justify-between relative">
+                    <span class="absolute top-4 right-4 px-2 py-0.5 rounded-full bg-red-100 text-indoRed text-[10px] font-extrabold">INTI</span>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-indoRed text-white flex items-center justify-center text-xl mb-4 shadow-md">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-400 uppercase">Menu 04</span>
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-indoRed transition">Materi Pembelajaran</h3>
+                        <p class="text-xs text-slate-500 mt-1">5 Bab lengkap: BPUPKI, Sidang 1 & 2, Piagam Jakarta, PPKI.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indoRed">
+                        <span id="card-materi-status">Mulai Membaca (0/5)</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Menu 5: Video Sejarah -->
+                <div onclick="navigateTo('videos')" class="group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-xl hover:border-rose-600 transition-all cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 group-hover:bg-rose-600 group-hover:text-white flex items-center justify-center text-xl mb-4 transition">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-400 uppercase">Menu 05</span>
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-rose-600 transition">Video Sejarah</h3>
+                        <p class="text-xs text-slate-500 mt-1">Simak dokumenter dan animasi detik-detik lahirnya Pancasila.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-rose-600">
+                        <span>Tonton Video</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Menu 6: Galeri Tokoh -->
+                <div onclick="navigateTo('figures')" class="group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-xl hover:border-indigo-600 transition-all cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center text-xl mb-4 transition">
+                            <i class="fa-solid fa-users-rectangle"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-400 uppercase">Menu 06</span>
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-indigo-600 transition">Galeri Tokoh</h3>
+                        <p class="text-xs text-slate-500 mt-1">Profil 10 tokoh perumus Pancasila & anggota Panitia Sembilan.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indigo-600">
+                        <span>Kenali Tokoh</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Menu 7: Timeline Sejarah -->
+                <div onclick="navigateTo('timeline')" class="group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-xl hover:border-teal-600 transition-all cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 group-hover:bg-teal-600 group-hover:text-white flex items-center justify-center text-xl mb-4 transition">
+                            <i class="fa-solid fa-timeline"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-400 uppercase">Menu 07</span>
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-teal-600 transition">Timeline Sejarah</h3>
+                        <p class="text-xs text-slate-500 mt-1">Garis waktu interaktif peristiwa penting Mei–Agustus 1945.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-teal-600">
+                        <span>Telusuri Waktu</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Menu 8: Kuis Interaktif -->
+                <div onclick="navigateTo('quiz')" class="group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-xl hover:border-purple-600 transition-all cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white flex items-center justify-center text-xl mb-4 transition">
+                            <i class="fa-solid fa-circle-question"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-400 uppercase">Menu 08</span>
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-purple-600 transition">Kuis Interaktif</h3>
+                        <p class="text-xs text-slate-500 mt-1">15 soal latihan pilihan ganda dengan umpan balik langsung.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-purple-600">
+                        <span id="card-quiz-status">Mulai Latihan</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Menu 9: Game Edukasi -->
+                <div onclick="navigateTo('games')" class="group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-xl hover:border-emerald-600 transition-all cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center text-xl mb-4 transition">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-400 uppercase">Menu 09</span>
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-emerald-600 transition">Game Edukasi</h3>
+                        <p class="text-xs text-slate-500 mt-1">3 permainan seru: Susun Timeline, Tebak Tokoh, & Siapa Aku?</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-600">
+                        <span id="card-game-status">Mainkan Game</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Menu 10: Evaluasi Akhir -->
+                <div onclick="navigateTo('evaluation')" class="group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-xl hover:border-orange-600 transition-all cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 group-hover:bg-orange-600 group-hover:text-white flex items-center justify-center text-xl mb-4 transition">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-400 uppercase">Menu 10</span>
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-orange-600 transition">Evaluasi Akhir</h3>
+                        <p class="text-xs text-slate-500 mt-1">Ujian akhir 10 PG & 5 Benar/Salah untuk mengukur pemahaman.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-orange-600">
+                        <span id="card-eval-status">Kerjakan Ujian</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Menu 11: Refleksi Pembelajaran -->
+                <div onclick="navigateTo('reflection')" class="group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-xl hover:border-cyan-600 transition-all cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-50 text-cyan-600 group-hover:bg-cyan-600 group-hover:text-white flex items-center justify-center text-xl mb-4 transition">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-400 uppercase">Menu 11</span>
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-cyan-600 transition">Refleksi Pembelajaran</h3>
+                        <p class="text-xs text-slate-500 mt-1">Tuliskan pemaknaan dan penerapan nilai Pancasila dalam hidupmu.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-cyan-600">
+                        <span id="card-refl-status">Isi Refleksi</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Menu 12: Hasil Belajar -->
+                <div onclick="navigateTo('report')" class="group bg-gradient-to-br from-slate-800 to-indoNavy text-white rounded-2xl p-5 shadow-md hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-indoGold text-indoNavy flex items-center justify-center text-xl mb-4 shadow">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-amber-300 uppercase">Menu 12</span>
+                        <h3 class="text-lg font-bold text-white">Hasil Belajar</h3>
+                        <p class="text-xs text-slate-300 mt-1">Lihat rapor lengkap, simpan ke cloud, cetak, atau unduh PDF.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs font-bold text-indoGold">
+                        <span>Lihat Rapor</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 1: PETUNJUK PENGGUNAAN -->
+        <!-- ========================================================= -->
+        <section id="view-guide" class="view-section hidden max-w-4xl mx-auto w-full px-4 py-8 page-transition">
+            <div class="flex items-center justify-between mb-6">
+                <button onclick="navigateTo('dashboard')" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard
+                </button>
+                <span class="text-xs font-bold text-indoRed bg-red-50 px-3 py-1.5 rounded-full">Menu 01 • Panduan</span>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200">
+                <h2 class="text-2xl font-extrabold text-indoNavy mb-2">Petunjuk Penggunaan Aplikasi</h2>
+                <p class="text-sm text-slate-500 mb-6">Ikuti langkah-langkah berikut agar kegiatan belajarmu berjalan lancar dan maksimal:</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-indoRed text-white font-bold flex items-center justify-center shrink-0">1</div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">Pelajari Tujuan & Peta Konsep</h4>
+                            <p class="text-xs text-slate-600 mt-1">Pahami target pembelajaran dan gambaran besar alur sejarah pada Menu 02 dan Menu 03.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-indoBlue text-white font-bold flex items-center justify-center shrink-0">2</div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">Baca 5 Bab Materi Secara Berurutan</h4>
+                            <p class="text-xs text-slate-600 mt-1">Buka Menu 04, pelajari setiap bab, simak fakta sejarah, dan jawab pertanyaan pemahaman di akhir bab.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500 text-white font-bold flex items-center justify-center shrink-0">3</div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">Eksplorasi Video, Tokoh & Timeline</h4>
+                            <p class="text-xs text-slate-600 mt-1">Perkuat ingatanmu melalui video sejarah, galeri pahlawan perumus, dan garis waktu interaktif.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0">4</div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">Uji Kemampuan & Cetak Hasil</h4>
+                            <p class="text-xs text-slate-600 mt-1">Mainkan game edukasi, kerjakan kuis & evaluasi akhir, isi refleksi, lalu simpan/unduh rapormu di Menu 12.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 2: TUJUAN PEMBELAJARAN -->
+        <!-- ========================================================= -->
+        <section id="view-objectives" class="view-section hidden max-w-4xl mx-auto w-full px-4 py-8 page-transition">
+            <div class="flex items-center justify-between mb-6">
+                <button onclick="navigateTo('dashboard')" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard
+                </button>
+                <span class="text-xs font-bold text-indoBlue bg-blue-50 px-3 py-1.5 rounded-full">Menu 02 • Capaian & Tujuan</span>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200">
+                <div class="bg-blue-50 border-l-4 border-indoBlue p-4 rounded-r-2xl mb-6">
+                    <span class="text-xs font-extrabold text-indoBlue uppercase tracking-wider">Capaian Pembelajaran (Fase D - Kelas VII)</span>
+                    <p class="text-base font-bold text-slate-800 mt-1">"Peserta didik mampu memahami sejarah kelahiran Pancasila sebagai dasar negara Republik Indonesia."</p>
+                </div>
+
+                <h3 class="text-xl font-extrabold text-indoNavy mb-4">Tujuan Pembelajaran</h3>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="w-8 h-8 rounded-full bg-indoRed text-white font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                        <p class="text-sm font-semibold text-slate-700 pt-1">Peserta didik mampu menjelaskan latar belakang sejarah lahirnya Pancasila pada masa penjajahan Jepang.</p>
+                    </div>
+                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="w-8 h-8 rounded-full bg-indoRed text-white font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                        <p class="text-sm font-semibold text-slate-700 pt-1">Peserta didik mampu mengidentifikasi peran BPUPKI dalam proses perumusan dasar negara Indonesia.</p>
+                    </div>
+                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="w-8 h-8 rounded-full bg-indoRed text-white font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                        <p class="text-sm font-semibold text-slate-700 pt-1">Peserta didik mampu menjelaskan gagasan para tokoh pendiri bangsa (Moh. Yamin, Soepomo, dan Ir. Soekarno) tentang dasar negara.</p>
+                    </div>
+                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="w-8 h-8 rounded-full bg-indoRed text-white font-bold text-sm flex items-center justify-center shrink-0">4</span>
+                        <p class="text-sm font-semibold text-slate-700 pt-1">Peserta didik mampu menjelaskan proses perumusan Pancasila mulai dari Piagam Jakarta hingga pengesahannya pada 18 Agustus 1945.</p>
+                    </div>
+                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="w-8 h-8 rounded-full bg-indoRed text-white font-bold text-sm flex items-center justify-center shrink-0">5</span>
+                        <p class="text-sm font-semibold text-slate-700 pt-1">Peserta didik mampu menunjukkan sikap menghargai perjuangan, musyawarah, dan semangat persatuan para pendiri bangsa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 3: PETA KONSEP -->
+        <!-- ========================================================= -->
+        <section id="view-concept-map" class="view-section hidden max-w-5xl mx-auto w-full px-4 py-8 page-transition">
+            <div class="flex items-center justify-between mb-6">
+                <button onclick="navigateTo('dashboard')" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard
+                </button>
+                <span class="text-xs font-bold text-amber-700 bg-amber-100 px-3 py-1.5 rounded-full">Menu 03 • Peta Konsep</span>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 text-center">
+                <h2 class="text-2xl font-extrabold text-indoNavy mb-2">Peta Konsep Sejarah Lahirnya Pancasila</h2>
+                <p class="text-sm text-slate-500 mb-8">Alur kronologis dari pembentukan badan penyelidik hingga penetapan dasar negara</p>
+
+                <!-- Visual Flowchart Responsif -->
+                <div class="flex flex-col items-center space-y-4">
+                    <div class="px-8 py-4 rounded-2xl bg-gradient-to-r from-indoRed to-indoDarkRed text-white font-extrabold text-lg shadow-lg">
+                        SEJARAH LAHIRNYA PANCASILA
+                    </div>
+                    <div class="h-6 w-1 bg-slate-300"></div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+                        <!-- Cabang 1 -->
+                        <div class="bg-blue-50 border-2 border-indoBlue rounded-2xl p-5 text-left">
+                            <span class="px-2.5 py-1 rounded-lg bg-indoBlue text-white text-xs font-bold">Tahap 1: Persiapan</span>
+                            <h4 class="font-bold text-slate-800 mt-2">Pembentukan BPUPKI</h4>
+                            <ul class="text-xs text-slate-600 mt-2 space-y-1.5 list-disc pl-4">
+                                <li>Janji Kemerdekaan Jepang (7 Sept 1944)</li>
+                                <li>Dibentuk 1 Maret 1945 (Dokuritsu Junbi Cosakai)</li>
+                                <li>Diketuai Dr. K.R.T. Radjiman Wedyodiningrat</li>
+                            </ul>
+                        </div>
+
+                        <!-- Cabang 2 -->
+                        <div class="bg-amber-50 border-2 border-amber-500 rounded-2xl p-5 text-left">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-xs font-bold">Tahap 2: Perumusan</span>
+                            <h4 class="font-bold text-slate-800 mt-2">Sidang BPUPKI & Panitia 9</h4>
+                            <ul class="text-xs text-slate-600 mt-2 space-y-1.5 list-disc pl-4">
+                                <li>Sidang I (29 Mei–1 Juni 1945): Usulan Yamin, Soepomo, Soekarno</li>
+                                <li>1 Juni 1945: Lahir istilah "Pancasila"</li>
+                                <li>22 Juni 1945: Piagam Jakarta (Panitia Sembilan)</li>
+                                <li>Sidang II (10–17 Juli 1945): Rancangan UUD</li>
+                            </ul>
+                        </div>
+
+                        <!-- Cabang 3 -->
+                        <div class="bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-5 text-left">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">Tahap 3: Pengesahan</span>
+                            <h4 class="font-bold text-slate-800 mt-2">PPKI & 18 Agustus 1945</h4>
+                            <ul class="text-xs text-slate-600 mt-2 space-y-1.5 list-disc pl-4">
+                                <li>7 Agustus 1945: Pembentukan PPKI</li>
+                                <li>17 Agustus 1945: Proklamasi Kemerdekaan</li>
+                                <li>18 Agustus 1945: Pengesahan UUD 1945 & Pancasila dalam Pembukaan UUD 1945</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 4: MATERI PEMBELAJARAN (5 BAB INTERAKTIF) -->
+        <!-- ========================================================= -->
+        <section id="view-materials" class="view-section hidden max-w-6xl mx-auto w-full px-4 py-8 page-transition">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <button onclick="navigateTo('dashboard')" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Dashboard
+                </button>
+                <div class="flex items-center gap-2 overflow-x-auto pb-1" id="chapter-tabs">
+                    <!-- Tab Bab dirender via JS -->
+                </div>
+            </div>
+
+            <!-- Konten Bab Aktif -->
+            <div id="chapter-content-container" class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                <!-- Diisi dinamis oleh JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 5: VIDEO SEJARAH -->
+        <!-- ========================================================= -->
+        <section id="view-videos" class="view-section hidden max-w-5xl mx-auto w-full px-4 py-8 page-transition">
+            <div class="flex items-center justify-between mb-6">
+                <button onclick="navigateTo('dashboard')" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard
+                </button>
+                <span class="text-xs font-bold text-rose-600 bg-rose-50 px-3 py-1.5 rounded-full">Menu 05 • Video Pembelajaran</span>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200">
+                <h2 class="text-2xl font-extrabold text-indoNavy mb-2">Video Dokumenter & Animasi Sejarah</h2>
+                <p class="text-sm text-slate-500 mb-6">Tonton video berikut untuk memperdalam pemahamanmu mengenai perumusan dasar negara Indonesia.</p>
+
+                <div id="video-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Video Cards dirender oleh JS (dapat dikelola oleh Admin/Guru) -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 6: GALERI TOKOH SEJARAH -->
+        <!-- ========================================================= -->
+        <section id="view-figures" class="view-section hidden max-w-7xl mx-auto w-full px-4 py-8 page-transition">
+            <div class="flex items-center justify-between mb-6">
+                <button onclick="navigateTo('dashboard')" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard
+                </button>
+                <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-full">Menu 06 • Galeri 10 Tokoh Perumus</span>
+            </div>
+
+            <div class="mb-6">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-indoNavy">Galeri Tokoh Perumus Pancasila</h2>
+                <p class="text-sm text-slate-500 mt-1">Klik pada setiap kartu tokoh untuk melihat peran dan kontribusinya dalam sejarah bangsa.</p>
+            </div>
+
+            <div id="figures-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+                <!-- 10 Kartu Tokoh dirender oleh JS -->
+            </div>
+
+            <!-- Modal Detail Tokoh -->
+            <div id="figure-detail-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+                <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl animate-fadeSlideUp">
+                    <div class="bg-gradient-to-r from-indoNavy to-indoBlue p-6 text-white flex items-center gap-4 relative">
+                        <button onclick="closeFigureModal()" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                        <div id="fig-modal-avatar" class="w-16 h-16 rounded-2xl bg-indoGold text-indoNavy font-extrabold text-2xl flex items-center justify-center shrink-0 shadow-lg"></div>
+                        <div>
+                            <span id="fig-modal-role" class="text-xs font-bold text-amber-300 uppercase tracking-wider">Peran</span>
+                            <h3 id="fig-modal-name" class="text-xl font-extrabold">Nama Tokoh</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div>
+                            <h4 class="text-xs font-extrabold text-slate-400 uppercase mb-1">Biografi Singkat & Peran Sejarah</h4>
+                            <p id="fig-modal-bio" class="text-sm text-slate-700 leading-relaxed"></p>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                            <h4 class="text-xs font-extrabold text-amber-800 uppercase mb-1"><i class="fa-solid fa-star text-indoGold mr-1"></i> Kontribusi Utama</h4>
+                            <p id="fig-modal-contrib" class="text-sm font-semibold text-slate-800"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 7: TIMELINE SEJARAH INTERAKTIF -->
+        <!-- ========================================================= -->
+        <section id="view-timeline" class="view-section hidden max-w-5xl mx-auto w-full px-4 py-8 page-transition">
+            <div class="flex items-center justify-between mb-6">
+                <button onclick="navigateTo('dashboard')" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard
+                </button>
+                <span class="text-xs font-bold text-teal-600 bg-teal-50 px-3 py-1.5 rounded-full">Menu 07 • Garis Waktu Sejarah</span>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200">
+                <h2 class="text-2xl font-extrabold text-indoNavy mb-2">Timeline Sejarah Lahirnya Pancasila</h2>
+                <p class="text-sm text-slate-500 mb-6">Klik salah satu tanggal bersejarah di bawah ini untuk melihat detail peristiwanya!</p>
+
+                <!-- Tombol Tanggal Horizontal -->
+                <div id="timeline-buttons" class="flex gap-3 overflow-x-auto pb-4 mb-6 border-b border-slate-100">
+                    <!-- Dirender oleh JS -->
+                </div>
+
+                <!-- Panel Detail Peristiwa -->
+                <div id="timeline-detail-box" class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
+                    <!-- Dirender oleh JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 8: KUIS INTERAKTIF (15 SOAL ACAK) -->
+        <!-- ========================================================= -->
+        <section id="view-quiz" class="view-section hidden max-w-3xl mx-auto w-full px-4 py-8 page-transition">
+            <div class="flex items-center justify-between mb-6">
+                <button onclick="navigateTo('dashboard')" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Dashboard
+                </button>
+                <span class="text-xs font-bold text-purple-600 bg-purple-50 px-3 py-1.5 rounded-full">Menu 08 • Kuis Interaktif (15 Soal)</span>
+            </div>
+
+            <div id="quiz-container" class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200">
+                <!-- Konten Kuis Dirender oleh JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 9: GAME EDUKASI (3 MINI GAMES) -->
+        <!-- ========================================================= -->
+        <section id="view-games" class="view-section hidden max-w-5xl mx-auto w-full px-4 py-8 page-transition">
+            <div class="flex items-center justify-between mb-6">
+                <button onclick="navigateTo('dashboard')" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Dashboard
+                </button>
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleSound()" id="btn-sound-toggle" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">
+                        <i class="fa-solid fa-volume-high text-emerald-600 mr-1"></i> Suara: ON
+                    </button>
+                    <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-full">Menu 09 • Arena Game</span>
+                </div>
+            </div>
+
+            <!-- Pilihan 3 Game -->
+            <div id="game-selector" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div onclick="startGame(1)" class="bg-white rounded-3xl p-6 border-2 border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-xl cursor-pointer transition text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 text-3xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-arrow-down-1-9"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-800">1. Susun Timeline</h3>
+                    <p class="text-xs text-slate-500 mt-2">Urutkan peristiwa sejarah perumusan Pancasila dari yang paling awal hingga akhir!</p>
+                    <div class="mt-4 inline-block px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Mainkan Sekarang</div>
+                </div>
+
+                <div onclick="startGame(2)" class="bg-white rounded-3xl p-6 border-2 border-slate-200 hover:border-indigo-500 shadow-sm hover:shadow-xl cursor-pointer transition text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-600 text-3xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-user-secret"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-800">2. Tebak Tokoh</h3>
+                    <p class="text-xs text-slate-500 mt-2">Identifikasi nama pahlawan pendiri bangsa berdasarkan ciri dan petunjuk sejarahnya!</p>
+                    <div class="mt-4 inline-block px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Mainkan Sekarang</div>
+                </div>
+
+                <div onclick="startGame(3)" class="bg-white rounded-3xl p-6 border-2 border-slate-200 hover:border-amber-500 shadow-sm hover:shadow-xl cursor-pointer transition text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 text-3xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-800">3. Siapa Aku?</h3>
+                    <p class="text-xs text-slate-500 mt-2">Tebak istilah, badan penyelidik, atau dokumen bersejarah dari 3 petunjuk misterius!</p>
+                    <div class="mt-4 inline-block px-4 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold">Mainkan Sekarang</div>
+                </div>
+            </div>
+
+            <!-- Arena Bermain Aktif -->
+            <div id="game-arena" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200">
+                <!-- Konten game aktif dirender oleh JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 10: EVALUASI AKHIR (10 PG + 5 BENAR/SALAH) -->
+        <!-- ========================================================= -->
+        <section id="view-evaluation" class="view-section hidden max-w-4xl mx-auto w-full px-4 py-8 page-transition">
+            <div class="flex items-center justify-between mb-6">
+                <button onclick="navigateTo('dashboard')" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Dashboard
+                </button>
+                <span class="text-xs font-bold text-orange-600 bg-orange-50 px-3 py-1.5 rounded-full">Menu 10 • Evaluasi Akhir</span>
+            </div>
+
+            <div id="evaluation-container" class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200">
+                <!-- Konten Evaluasi Akhir dirender oleh JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 11: REFLEKSI PEMBELAJARAN -->
+        <!-- ========================================================= -->
+        <section id="view-reflection" class="view-section hidden max-w-4xl mx-auto w-full px-4 py-8 page-transition">
+            <div class="flex items-center justify-between mb-6">
+                <button onclick="navigateTo('dashboard')" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Dashboard
+                </button>
+                <span class="text-xs font-bold text-cyan-600 bg-cyan-50 px-3 py-1.5 rounded-full">Menu 11 • Refleksi Diri</span>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200">
+                <h2 class="text-2xl font-extrabold text-indoNavy mb-2">Refleksi Pembelajaran</h2>
+                <p class="text-sm text-slate-500 mb-6">Renungkan kembali apa yang telah kamu pelajari dan jawab keempat pertanyaan berikut dengan jujur.</p>
+
+                <form id="reflection-form" onsubmit="saveReflection(event)" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-1.5">1. Apa pengetahuan baru yang kamu peroleh dari pembelajaran ini?</label>
+                        <textarea id="refl-q1" rows="3" required placeholder="Tuliskan jawabanmu di sini..." class="w-full p-3.5 rounded-2xl border border-slate-300 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100 outline-none text-sm"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-1.5">2. Tokoh siapa yang paling menginspirasimu? Mengapa?</label>
+                        <textarea id="refl-q2" rows="3" required placeholder="Tuliskan nama tokoh dan alasannya..." class="w-full p-3.5 rounded-2xl border border-slate-300 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100 outline-none text-sm"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-1.5">3. Mengapa kita harus menghargai perjuangan para pendiri bangsa?</label>
+                        <textarea id="refl-q3" rows="3" required placeholder="Tuliskan pendapatmu..." class="w-full p-3.5 rounded-2xl border border-slate-300 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100 outline-none text-sm"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-1.5">4. Bagaimana cara menerapkan nilai-nilai Pancasila dalam kehidupan sehari-hari?</label>
+                        <textarea id="refl-q4" rows="3" required placeholder="Berikan contoh nyata di sekolah maupun di rumah..." class="w-full p-3.5 rounded-2xl border border-slate-300 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100 outline-none text-sm"></textarea>
+                    </div>
+
+                    <div class="flex justify-end pt-2">
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                            <i class="fa-solid fa-floppy-disk"></i> Simpan Jawaban Refleksi
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MENU 12: HALAMAN HASIL BELAJAR (RAPOR) -->
+        <!-- ========================================================= -->
+        <section id="view-report" class="view-section hidden max-w-4xl mx-auto w-full px-4 py-8 page-transition">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6 no-print">
+                <button onclick="navigateTo('dashboard')" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Dashboard
+                </button>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="syncAllToCloud()" id="btn-sync-cloud" class="px-4 py-2 rounded-xl bg-indoBlue hover:bg-blue-800 text-white font-bold text-xs sm:text-sm shadow flex items-center gap-2 transition">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Simpan Hasil
+                    </button>
+                    <button onclick="generateGoogleDocReport()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow flex items-center gap-2 transition">
+                        <i class="fa-solid fa-file-word"></i> Buat Google Docs
+                    </button>
+                    <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow flex items-center gap-2 transition">
+                        <i class="fa-solid fa-print"></i> Cetak Hasil
+                    </button>
+                    <button onclick="downloadPDFReport()" class="px-4 py-2 rounded-xl bg-indoRed hover:bg-indoDarkRed text-white font-bold text-xs sm:text-sm shadow flex items-center gap-2 transition">
+                        <i class="fa-solid fa-file-pdf"></i> Unduh PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Area Laporan yang Dicetak / Diunduh PDF -->
+            <div id="print-area" class="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-slate-200">
+                <div class="border-b-2 border-indoRed pb-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-extrabold text-indoRed uppercase tracking-widest">Laporan Capaian Hasil Belajar</span>
+                        <h2 class="text-2xl font-extrabold text-indoNavy mt-1">PETUALANGAN SEJARAH LAHIRNYA PANCASILA</h2>
+                        <p class="text-xs text-slate-500">Mata Pelajaran: Pendidikan Pancasila • Kelas VII SMP</p>
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <span class="text-xs text-slate-400 block">Tanggal Laporan</span>
+                        <span id="rep-date" class="text-sm font-bold text-slate-800">-</span>
+                    </div>
+                </div>
+
+                <!-- Identitas Siswa -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-6">
+                    <div>
+                        <span class="text-xs text-slate-500 block">Nama Lengkap</span>
+                        <span id="rep-name" class="text-sm font-extrabold text-slate-800">-</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 block">Kelas</span>
+                        <span id="rep-class" class="text-sm font-extrabold text-slate-800">-</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 block">Nomor Absen</span>
+                        <span id="rep-absen" class="text-sm font-extrabold text-slate-800">-</span>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Nilai -->
+                <h3 class="text-base font-extrabold text-indoNavy mb-3">Rekapitulasi Aktivitas & Nilai</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+                    <div class="p-4 rounded-2xl border border-slate-200 text-center">
+                        <span class="text-xs text-slate-500 block">Progres Materi</span>
+                        <span id="rep-prog" class="text-2xl font-extrabold text-indoBlue mt-1 block">0%</span>
+                    </div>
+                    <div class="p-4 rounded-2xl border border-slate-200 text-center">
+                        <span class="text-xs text-slate-500 block">Total Skor Game</span>
+                        <span id="rep-game" class="text-2xl font-extrabold text-emerald-600 mt-1 block">0</span>
+                    </div>
+                    <div class="p-4 rounded-2xl border border-slate-200 text-center">
+                        <span class="text-xs text-slate-500 block">Nilai Kuis</span>
+                        <span id="rep-quiz" class="text-2xl font-extrabold text-purple-600 mt-1 block">-</span>
+                    </div>
+                    <div class="p-4 rounded-2xl border-2 border-indoGold bg-amber-50/50 text-center">
+                        <span class="text-xs text-amber-800 font-bold block">Nilai Evaluasi Akhir</span>
+                        <span id="rep-eval" class="text-2xl font-extrabold text-indoRed mt-1 block">-</span>
+                        <span id="rep-cat" class="text-[10px] font-bold text-slate-600 block mt-0.5">Belum Dikerjakan</span>
+                    </div>
+                </div>
+
+                <!-- Jawaban Refleksi -->
+                <h3 class="text-base font-extrabold text-indoNavy mb-3">Catatan Refleksi Pembelajaran</h3>
+                <div id="rep-reflection-box" class="space-y-3 bg-slate-50 p-5 rounded-2xl border border-slate-200 text-xs text-slate-700">
+                    <p class="italic text-slate-400">Belum ada data refleksi yang disimpan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PORTAL GURU / ADMIN (LOGIN & DASHBOARD) -->
+        <!-- ========================================================= -->
+        <section id="view-admin-login" class="view-section hidden min-h-screen bg-slate-900 flex items-center justify-center p-4">
+            <div class="max-w-md w-full bg-white rounded-3xl p-8 shadow-2xl">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">PORTAL GURU</span>
+                    <button onclick="navigateTo('cover')" class="text-slate-400 hover:text-slate-700 text-sm font-bold">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+                <h2 class="text-2xl font-extrabold text-indoNavy mb-1">Login Administrator</h2>
+                <p class="text-xs text-slate-500 mb-6">Masukkan kode akses guru untuk mengelola materi, soal, video, dan memantau hasil belajar siswa.</p>
+
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Username Guru</label>
+                        <input type="text" id="admin-user" required placeholder="Masukkan username" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi</label>
+                        <input type="password" id="admin-pass" required placeholder="Masukkan kata sandi" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold">
+                    </div>
+                    <p class="text-[11px] text-slate-400">*Autentikasi diverifikasi melalui Google Apps Script backend (Demo lokal: gunakan user <b>guru</b> / sandi <b>pancasila1945</b>).</p>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-indoNavy hover:bg-slate-800 text-white font-bold text-sm shadow-lg transition">
+                        Masuk ke Dashboard Guru
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section id="view-admin-dashboard" class="view-section hidden max-w-7xl mx-auto w-full px-4 py-8 page-transition">
+            <div class="flex flex-wrap items-center justify-between gap-4 bg-indoNavy text-white p-6 rounded-3xl mb-6 shadow-lg">
+                <div>
+                    <span class="text-xs font-bold text-indoGold uppercase">Dashboard Guru Pendidikan Pancasila</span>
+                    <h2 class="text-2xl font-extrabold">Manajemen Pembelajaran & Rekap Nilai</h2>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="fetchAdminData()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-rotate"></i> Segarkan Data
+                    </button>
+                    <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-indoGold text-indoNavy text-xs font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-print"></i> Cetak Rekap
+                    </button>
+                    <button onclick="navigateTo('cover')" class="px-4 py-2 rounded-xl bg-indoRed text-white text-xs font-bold">
+                        Keluar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Navigasi Admin -->
+            <div class="flex gap-2 overflow-x-auto pb-3 mb-6">
+                <button onclick="switchAdminTab('students')" id="tab-admin-students" class="admin-tab px-4 py-2.5 rounded-xl bg-indoRed text-white font-bold text-xs">Data & Nilai Siswa</button>
+                <button onclick="switchAdminTab('videos')" id="tab-admin-videos" class="admin-tab px-4 py-2.5 rounded-xl bg-white text-slate-700 font-bold text-xs border border-slate-200">Kelola Video</button>
+                <button onclick="switchAdminTab('questions')" id="tab-admin-questions" class="admin-tab px-4 py-2.5 rounded-xl bg-white text-slate-700 font-bold text-xs border border-slate-200">Kelola Soal Kuis</button>
+                <button onclick="switchAdminTab('config')" id="tab-admin-config" class="admin-tab px-4 py-2.5 rounded-xl bg-white text-slate-700 font-bold text-xs border border-slate-200">Konfigurasi GAS URL</button>
+            </div>
+
+            <!-- Konten Tab Admin -->
+            <div id="admin-tab-content" class="bg-white rounded-3xl p-6 shadow-md border border-slate-200">
+                <!-- Dirender oleh JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT ES6: DATA, LOGIKA APLIKASI, GAME, KUIS & GAS -->
+    <!-- ========================================================= -->
+    <script>
+        /**
+         * KONFIGURASI GOOGLE APPS SCRIPT (GAS)
+         * Ganti placeholder URL di bawah ini dengan URL Web App hasil deployment Code.gs Anda.
+         */
+        let GAS_WEB_APP_URL = "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT_ANDA/exec";
+
+        // STATE APLIKASI SISWA (In-Memory State selama sesi berjalan)
+        const appState = {
+            student: null, // { id, nama, kelas, absen, tanggal }
+            completedChapters: [], // array indeks bab yang selesai [0, 1, ...]
+            currentChapter: 0,
+            quizResult: null, // { skor, benar, salah, tanggal }
+            evalResult: null, // { nilai, benar, salah, kategori, tanggal }
+            gameScores: {
+                timeline: 0,
+                tokoh: 0,
+                siapaAku: 0
+            },
+            reflection: null, // { q1, q2, q3, q4, tanggal }
+            soundEnabled: true,
+            submittedFlags: {
+                identity: false,
+                quiz: false,
+                evaluation: false,
+                reflection: false
+            }
+        };
+
+        // =========================================================
+        // BANK DATA MATERI (5 BAB LENGKAP & AKURAT SECARA HISTORIS)
+        // =========================================================
+        const chaptersData = [
+            {
+                id: 1,
+                shortTitle: "Bab 1: Latar Belakang",
+                title: "BAB 1: LATAR BELAKANG LAHIRNYA PANCASILA",
+                subtitle: "Masa Pendudukan Jepang dan Pembentukan BPUPKI",
+                content: `
+                    <p class="mb-3">Pada tahun 1942, Belanda menyerah tanpa syarat kepada Jepang di Kalijati, Subang. Sejak saat itu, Indonesia berada di bawah pendudukan militer Jepang. Awalnya Jepang mengaku sebagai "Saudara Tua", namun kenyataannya rakyat Indonesia justru mengalami penderitaan akibat kerja paksa (<em>romusha</em>) dan perampasan hasil bumi.</p>
+                    <p class="mb-3">Memasuki tahun 1944, posisi Jepang dalam Perang Dunia II semakin terdesak oleh pasukan Sekutu. Untuk menarik simpati rakyat Indonesia agar mau membantu Jepang, Perdana Menteri Jepang <strong>Kuniaki Koiso</strong> pada tanggal <strong>7 September 1944</strong> memberikan janji kemerdekaan kepada Indonesia di kelak kemudian hari.</p>
+                    <p>Sebagai tindak lanjut janji tersebut, pada tanggal <strong>1 Maret 1945</strong> (bertepatan dengan hari ulang tahun Kaisar Hirohito), Letnan Jenderal Kumakichi Harada mengumumkan pembentukan <strong>BPUPKI</strong> (<em>Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia</em>) atau dalam bahasa Jepang disebut <em>Dokuritsu Junbi Cosakai</em>.</p>
+                `,
+                importantInfo: [
+                    "BPUPKI resmi dilantik pada tanggal 29 April 1945 dengan anggota berjumlah 62 orang tokoh Indonesia dan 7 orang perwakilan Jepang (tanpa hak suara).",
+                    "Ketua BPUPKI adalah Dr. K.R.T. Radjiman Wedyodiningrat, didampingi dua wakil ketua: Ichibangase Yosio (Jepang) dan R.P. Soeroso (Indonesia).",
+                    "Tugas utama BPUPKI adalah mempelajari, menyelidiki, dan mempersiapkan hal-hal penting mengenai tata pemerintahan Indonesia merdeka, termasuk merumuskan dasar negara."
+                ],
+                historicalFact: "Gedung tempat BPUPKI bersidang bernama Gedung Chuo Sangi In di Jalan Pejambon No. 6 Jakarta, yang kini dikenal sebagai Gedung Pancasila!",
+                question: {
+                    text: "Siapakah tokoh yang ditunjuk menjadi Ketua BPUPKI?",
+                    options: ["Ir. Soekarno", "Dr. K.R.T. Radjiman Wedyodiningrat", "Drs. Mohammad Hatta", "R.P. Soeroso"],
+                    answer: 1
+                }
+            },
+            {
+                id: 2,
+                shortTitle: "Bab 2: Sidang I BPUPKI",
+                title: "BAB 2: SIDANG PERTAMA BPUPKI (29 MEI – 1 JUNI 1945)",
+                subtitle: "Gagasan Para Pendiri Bangsa tentang Dasar Negara",
+                content: `
+                    <p class="mb-3">Sidang pertama BPUPKI dilaksanakan pada tanggal <strong>29 Mei hingga 1 Juni 1945</strong>. Pada pembukaan sidang, Ketua BPUPKI Dr. Radjiman Wedyodiningrat mengajukan pertanyaan pokok: <em>"Apa dasar negara Indonesia yang akan kita bentuk ini?"</em></p>
+                    <p class="mb-3">Tiga tokoh utama tampil menyampaikan gagasan rumusan dasar negara secara berurutan:</p>
+                    <ul class="list-disc pl-5 space-y-2 mb-3">
+                        <li><strong>29 Mei 1945 – Mr. Muhammad Yamin:</strong> Mengusulkan secara lisan lima asas: (1) Peri Kebangsaan, (2) Peri Kemanusiaan, (3) Peri Ketuhanan, (4) Peri Kerakyatan, dan (5) Kesejahteraan Rakyat.</li>
+                        <li><strong>31 Mei 1945 – Prof. Dr. Mr. Soepomo:</strong> Mengusulkan dasar negara berdasarkan paham negara integralistik (persatuan): (1) Persatuan, (2) Kekeluargaan, (3) Keseimbangan lahir dan batin, (4) Musyawarah, dan (5) Keadilan rakyat.</li>
+                        <li><strong>1 Juni 1945 – Ir. Soekarno:</strong> Menyampaikan pidato bersejarah tanpa teks yang mengusulkan lima prinsip dasar negara: (1) Kebangsaan Indonesia, (2) Internasionalisme atau Peri Kemanusiaan, (3) Mufakat atau Demokrasi, (4) Kesejahteraan Sosial, dan (5) Ketuhanan yang Berkebudayaan.</li>
+                    </ul>
+                    <p>Atas saran seorang ahli bahasa (Muhammad Yamin), Ir. Soekarno menamai kelima dasar tersebut sebagai <strong>PANCASILA</strong> (<em>Panca</em> berarti lima, <em>Sila</em> berarti asas atau dasar). Peristiwa 1 Juni 1945 inilah yang diperingati sebagai <strong>Hari Lahir Pancasila</strong>.</p>
+                `,
+                importantInfo: [
+                    "Ir. Soekarno juga menawarkan pemerasan Pancasila menjadi Trisila (Sosio-nasionalisme, Sosio-demokrasi, Ketuhanan) dan Ekasila (Gotong Royong) apabila diperlukan.",
+                    "Ketiga tokoh memiliki semangat yang sama, yaitu menjadikan Indonesia sebagai negara yang merdeka, bersatu, adil, dan berketuhanan."
+                ],
+                historicalFact: "Pidato Ir. Soekarno pada 1 Juni 1945 disampaikan secara spontan tanpa teks di hadapan sidang BPUPKI dan mendapat tepuk tangan riuh dari seluruh peserta sidang.",
+                question: {
+                    text: "Pada tanggal berapakah Ir. Soekarno menyampaikan pidato tentang istilah 'Pancasila' dalam Sidang Pertama BPUPKI?",
+                    options: ["29 Mei 1945", "31 Mei 1945", "1 Juni 1945", "22 Juni 1945"],
+                    answer: 2
+                }
+            },
+            {
+                id: 3,
+                shortTitle: "Bab 3: Piagam Jakarta",
+                title: "BAB 3: PANITIA SEMBILAN DAN PIAGAM JAKARTA",
+                subtitle: "Kompromi Kebangsaan untuk Menyatukan Bangsa",
+                content: `
+                    <p class="mb-3">Setelah Sidang Pertama BPUPKI selesai, belum ditemukan kesepakatan bulat mengenai rumusan akhir dasar negara. Oleh karena itu, dibentuklah panitia kecil beranggotakan 9 orang yang dikenal sebagai <strong>Panitia Sembilan</strong> dengan Ir. Soekarno sebagai ketuanya.</p>
+                    <p class="mb-3">Anggota Panitia Sembilan terdiri dari wakil golongan kebangsaan dan golongan Islam: <strong>Ir. Soekarno, Drs. Mohammad Hatta, Mr. A.A. Maramis, Abikoesno Tjokrosoejoso, Abdul Kahar Muzakir, H. Agus Salim, Mr. Ahmad Soebardjo, K.H. Wahid Hasyim, dan Mr. Muhammad Yamin</strong>.</p>
+                    <p>Pada tanggal <strong>22 Juni 1945</strong>, Panitia Sembilan mengadakan rapat di kediaman Ir. Soekarno (Jl. Pegangsaan Timur No. 56 Jakarta) dan berhasil menyepakati rancangan mukadimah (pembukaan) hukum dasar yang oleh Mr. Muhammad Yamin dinamakan <strong>Piagam Jakarta</strong> (<em>Jakarta Charter</em>).</p>
+                `,
+                importantInfo: [
+                    "Rumusan sila pertama dalam Piagam Jakarta berbunyi: 'Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya.'",
+                    "Piagam Jakarta merupakan wujud kompromi luhur antara golongan nasionalis dan golongan Islam demi persatuan Indonesia."
+                ],
+                historicalFact: "Piagam Jakarta ditandatangani oleh kesembilan anggota Panitia Sembilan pada malam tanggal 22 Juni 1945 sebagai tonggak penting menuju kemerdekaan.",
+                question: {
+                    text: "Siapakah tokoh yang memberikan nama 'Piagam Jakarta' pada naskah hasil rumusan Panitia Sembilan?",
+                    options: ["Ahmad Soebardjo", "Muhammad Yamin", "Wahid Hasyim", "Agus Salim"],
+                    answer: 1
+                }
+            },
+            {
+                id: 4,
+                shortTitle: "Bab 4: Sidang II BPUPKI",
+                title: "BAB 4: SIDANG KEDUA BPUPKI (10 – 17 JULI 1945)",
+                subtitle: "Penyusunan Rancangan Undang-Undang Dasar",
+                content: `
+                    <p class="mb-3">BPUPKI menggelar sidang kedua pada tanggal <strong>10 sampai 17 Juli 1945</strong>. Agenda utama sidang ini adalah membahas rancangan Undang-Undang Dasar (UUD), bentuk negara, pernyataan merdeka, wilayah negara, dan kewarganegaraan Indonesia.</p>
+                    <p class="mb-3">Pada tanggal 11 Juli 1945, dibentuklah tiga panitia kerja:</p>
+                    <ul class="list-disc pl-5 space-y-1.5 mb-3">
+                        <li><strong>Panitia Perancang UUD</strong> diketuai oleh Ir. Soekarno.</li>
+                        <li><strong>Panitia Pembelaan Tanah Air</strong> diketuai oleh Abikoesno Tjokrosoejoso.</li>
+                        <li><strong>Panitia Keuangan dan Perekonomian</strong> diketuai oleh Drs. Mohammad Hatta.</li>
+                    </ul>
+                    <p>Pada tanggal <strong>14 Juli 1945</strong>, Ir. Soekarno melaporkan hasil kerja Panitia Perancang UUD yang memuat tiga hal pokok: (1) Pernyataan Indonesia Merdeka, (2) Pembukaan UUD (yang diambil dari Piagam Jakarta), dan (3) Batang Tubuh UUD. Rancangan ini akhirnya disetujui seluruh anggota BPUPKI pada <strong>16 Juli 1945</strong>.</p>
+                `,
+                importantInfo: [
+                    "Panitia Kecil Perancang UUD yang bertugas menyusun pasal-pasal UUD diketuai oleh Prof. Dr. Mr. Soepomo.",
+                    "Dengan selesainya tugas BPUPKI pada 17 Juli 1945, badan ini kemudian dibubarkan oleh Jepang."
+                ],
+                historicalFact: "Dalam Sidang Kedua BPUPKI diputuskan bahwa bentuk negara Indonesia adalah Republik, bukan Kerajaan/Monarki.",
+                question: {
+                    text: "Apa fokus utama pembahasan dalam Sidang Kedua BPUPKI tanggal 10–17 Juli 1945?",
+                    options: ["Pembentukan tentara Jepang", "Rancangan Undang-Undang Dasar dan bentuk negara", "Pemilihan Presiden dan Wakil Presiden", "Pembacaan teks Proklamasi"],
+                    answer: 1
+                }
+            },
+            {
+                id: 5,
+                shortTitle: "Bab 5: Pengesahan Pancasila",
+                title: "BAB 5: PENGESAHAN PANCASILA (18 AGUSTUS 1945)",
+                subtitle: "Pembentukan PPKI, Proklamasi, dan Penetapan Dasar Negara",
+                content: `
+                    <p class="mb-3">Setelah BPUPKI dibubarkan, pada tanggal <strong>7 Agustus 1945</strong> dibentuklah <strong>PPKI</strong> (<em>Panitia Persiapan Kemerdekaan Indonesia</em> atau <em>Dokuritsu Junbi Inkai</em>) yang diketuai oleh Ir. Soekarno dengan wakilnya Drs. Mohammad Hatta.</p>
+                    <p class="mb-3">Menyerahnya Jepang kepada Sekutu dimanfaatkan bangsa Indonesia untuk memproklamasikan kemerdekaan pada tanggal <strong>17 Agustus 1945</strong>. Sehari setelahnya, pada tanggal <strong>18 Agustus 1945</strong>, PPKI menggelar sidang pertamanya.</p>
+                    <p class="mb-3">Sebelum sidang dimulai, Drs. Mohammad Hatta menyampaikan pesan dari wakil masyarakat Indonesia bagian Timur yang merasa keberatan dengan tujuh kata pada sila pertama Piagam Jakarta. Demi menjaga persatuan dan keutuhan bangsa Indonesia yang baru merdeka, para tokoh Islam (seperti Ki Bagus Hadikusumo, Wahid Hasyim, Kasman Singodimedjo, dan Teuku Mohammad Hasan) dengan berlapang dada menyetujui perubahan rumusan sila pertama menjadi <strong>"Ketuhanan Yang Maha Esa"</strong>.</p>
+                    <p>Pada hari itu juga, <strong>18 Agustus 1945</strong>, PPKI secara resmi mengesahkan <strong>UUD 1945</strong> yang di dalam bagian Pembukaannya (alinea keempat) tercantum rumusan sah <strong>Pancasila sebagai dasar negara Republik Indonesia</strong>.</p>
+                `,
+                importantInfo: [
+                    "Keputusan Sidang PPKI 18 Agustus 1945: (1) Mengesahkan UUD 1945, (2) Memilih Ir. Soekarno sebagai Presiden dan Drs. Moh. Hatta sebagai Wakil Presiden, (3) Membentuk Komite Nasional untuk membantu Presiden.",
+                    "Sikap rela berkorban dan mengutamakan persatuan bangsa di atas kepentingan golongan menjadi teladan abadi para pendiri bangsa."
+                ],
+                historicalFact: "Perubahan tujuh kata pada sila pertama Piagam Jakarta menjadi 'Ketuhanan Yang Maha Esa' disepakati hanya dalam waktu sekitar 15 menit berkat jiwa besar para pemimpin bangsa!",
+                question: {
+                    text: "Kapan Pancasila secara resmi disahkan sebagai dasar negara Republik Indonesia dalam Pembukaan UUD 1945?",
+                    options: ["1 Juni 1945", "22 Juni 1945", "17 Agustus 1945", "18 Agustus 1945"],
+                    answer: 3
+                }
+            }
+        ];
+
+        // =========================================================
+        // DATA 10 TOKOH SEJARAH PERUMUS PANCASILA
+        // =========================================================
+        const figuresData = [
+            {
+                name: "Ir. Soekarno",
+                initials: "IS",
+                role: "Ketua Panitia Sembilan & Proklamator",
+                bio: "Lahir di Surabaya, 6 Juni 1901. Pemimpin pergerakan kemerdekaan yang menjadi anggota BPUPKI, Ketua Panitia Sembilan, Ketua PPKI, dan Presiden pertama RI.",
+                contrib: "Menyampaikan pidato 1 Juni 1945 dan mencetuskan nama 'Pancasila' sebagai dasar negara Indonesia."
+            },
+            {
+                name: "Drs. Mohammad Hatta",
+                initials: "MH",
+                role: "Wakil Ketua PPKI & Anggota Panitia Sembilan",
+                bio: "Lahir di Bukittinggi, 12 Agustus 1902. Tokoh pemikir ekonomi dan demokrasi yang mendampingi Soekarno memproklamasikan kemerdekaan RI.",
+                contrib: "Memfasilitasi musyawarah perubahan sila pertama Piagam Jakarta menjadi 'Ketuhanan Yang Maha Esa' demi persatuan nasional."
+            },
+            {
+                name: "Mr. Muhammad Yamin",
+                initials: "MY",
+                role: "Anggota BPUPKI & Panitia Sembilan",
+                bio: "Lahir di Sawahlunto, 24 Agustus 1903. Sastrawan, sejarawan, budayawan, dan ahli hukum terkemuka Indonesia.",
+                contrib: "Pembicara pertama pada Sidang BPUPKI 29 Mei 1945 dan pemberi nama 'Piagam Jakarta'."
+            },
+            {
+                name: "Prof. Dr. Mr. Soepomo",
+                initials: "SP",
+                role: "Ketua Panitia Kecil Perancang UUD",
+                bio: "Lahir di Sukoharjo, 22 Januari 1903. Pakar hukum adat dan hukum tata negara pertama di Indonesia.",
+                contrib: "Menyampaikan gagasan dasar negara integralistik pada 31 Mei 1945 dan merancang pasal-pasal UUD 1945."
+            },
+            {
+                name: "Mr. Ahmad Soebardjo",
+                initials: "AS",
+                role: "Anggota Panitia Sembilan",
+                bio: "Lahir di Karawang, 23 Maret 1896. Diplomat ulung dan Menteri Luar Negeri pertama Republik Indonesia.",
+                contrib: "Berperan aktif menyusun naskah Piagam Jakarta dan menjembatani golongan tua serta muda menjelang Proklamasi."
+            },
+            {
+                name: "Mr. A.A. Maramis",
+                initials: "AM",
+                role: "Anggota Panitia Sembilan",
+                bio: "Lahir di Manado, 20 Juni 1897. Pejuang kemerdekaan asal Sulawesi Utara yang ahli di bidang hukum dan keuangan.",
+                contrib: "Mewakili aspirasi masyarakat Indonesia bagian Timur dalam perumusan Piagam Jakarta."
+            },
+            {
+                name: "K.H. Wahid Hasyim",
+                initials: "WH",
+                role: "Anggota Panitia Sembilan & PPKI",
+                bio: "Lahir di Jombang, 1 Juni 1914. Tokoh ulama besar dari Nahdlatul Ulama dan Menteri Agama pertama RI.",
+                contrib: "Menjembatani nilai-nilai keislaman dan kebangsaan serta mendukung penyempurnaan sila pertama pada 18 Agustus 1945."
+            },
+            {
+                name: "Abikoesno Tjokrosoejoso",
+                initials: "AT",
+                role: "Anggota Panitia Sembilan",
+                bio: "Lahir di Ponorogo, 15 Juni 1897. Tokoh Syarikat Islam dan arsitek yang aktif dalam pergerakan nasional.",
+                contrib: "Ikut merumuskan Piagam Jakarta dan memimpin Panitia Pembelaan Tanah Air dalam Sidang II BPUPKI."
+            },
+            {
+                name: "H. Agus Salim",
+                initials: "HS",
+                role: "Anggota Panitia Sembilan",
+                bio: "Lahir di Agam, 8 Oktober 1884. Dijuluki 'The Grand Old Man', menguasai banyak bahasa asing dan diplomat ulung.",
+                contrib: "Memberikan pandangan mendalam tentang hubungan agama dan negara dalam perumusan Piagam Jakarta."
+            },
+            {
+                name: "Abdul Kahar Muzakir",
+                initials: "AK",
+                role: "Anggota Panitia Sembilan",
+                bio: "Lahir di Yogyakarta, 16 April 1907. Tokoh pendidikan Islam dari Muhammadiyah dan rektor pertama Universitas Islam Indonesia.",
+                contrib: "Turut merumuskan dan menandatangani Piagam Jakarta sebagai dasar pembukaan UUD negara."
+            }
+        ];
+
+        // =========================================================
+        // DATA TIMELINE SEJARAH (8 TANGGAL PENTING)
+        // =========================================================
+        const timelineData = [
+            {
+                date: "29 Mei 1945",
+                title: "Penyampaian Gagasan Muhammad Yamin",
+                place: "Gedung Chuo Sangi In, Jakarta",
+                desc: "Sidang pertama BPUPKI resmi dimulai. Mr. Muhammad Yamin menjadi tokoh pertama yang menyampaikan pidato usulan lima asas dasar negara Indonesia merdeka (Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, dan Kesejahteraan Rakyat)."
+            },
+            {
+                date: "31 Mei 1945",
+                title: "Penyampaian Gagasan Prof. Dr. Soepomo",
+                place: "Gedung Chuo Sangi In, Jakarta",
+                desc: "Prof. Dr. Mr. Soepomo menyampaikan pidato mengenai teori negara integralistik (persatuan) dan mengusulkan lima dasar negara: Persatuan, Kekeluargaan, Keseimbangan lahir dan batin, Musyawarah, serta Keadilan rakyat."
+            },
+            {
+                date: "1 Juni 1945",
+                title: "Pidato Ir. Soekarno tentang Pancasila",
+                place: "Gedung Chuo Sangi In, Jakarta",
+                desc: "Ir. Soekarno menyampaikan pidato bersejarah yang merumuskan lima dasar negara dan menamainya 'Pancasila'. Tanggal 1 Juni kemudian ditetapkan sebagai Hari Lahir Pancasila."
+            },
+            {
+                date: "22 Juni 1945",
+                title: "Perumusan Piagam Jakarta",
+                place: "Jl. Pegangsaan Timur No. 56, Jakarta",
+                desc: "Panitia Sembilan berhasil merumuskan naskah rancangan Pembukaan Hukum Dasar yang memuat lima sila dasar negara. Naskah ini diberi nama Piagam Jakarta (Jakarta Charter)."
+            },
+            {
+                date: "10–17 Juli 1945",
+                title: "Sidang Kedua BPUPKI",
+                place: "Gedung Chuo Sangi In, Jakarta",
+                desc: "BPUPKI membahas rancangan Undang-Undang Dasar, bentuk negara Republik, wilayah negara, dan menyetujui rancangan Pembukaan serta Batang Tubuh UUD pada 16 Juli 1945."
+            },
+            {
+                date: "7 Agustus 1945",
+                title: "Pembentukan PPKI",
+                place: "Jakarta",
+                desc: "Setelah tugas BPUPKI selesai, dibentuklah Panitia Persiapan Kemerdekaan Indonesia (PPKI) yang diketuai oleh Ir. Soekarno dan wakilnya Drs. Mohammad Hatta untuk mempersiapkan pelaksanaan kemerdekaan."
+            },
+            {
+                date: "17 Agustus 1945",
+                title: "Proklamasi Kemerdekaan Indonesia",
+                place: "Jl. Pegangsaan Timur No. 56, Jakarta",
+                desc: "Ir. Soekarno didampingi Drs. Mohammad Hatta membacakan teks Proklamasi Kemerdekaan Indonesia pada hari Jumat pukul 10.00 WIB, menandai lahirnya bangsa Indonesia yang merdeka."
+            },
+            {
+                date: "18 Agustus 1945",
+                title: "Pengesahan UUD 1945 dan Pancasila",
+                place: "Gedung Kesenian / Pejambon, Jakarta",
+                desc: "Dalam Sidang Pertama PPKI, disahkan UUD 1945 yang memuat rumusan final Pancasila (dengan sila pertama 'Ketuhanan Yang Maha Esa') sebagai dasar negara Republik Indonesia."
+            }
+        ];
+
+        // =========================================================
+        // DATA VIDEO PEMBELAJARAN (DAPAT DIKELOLA ADMIN)
+        // =========================================================
+        let videosData = [
+            {
+                id: "v1",
+                title: "Sejarah Lahirnya Pancasila - Animasi Edukasi",
+                desc: "Penjelasan lengkap mengenai sidang BPUPKI, Panitia Sembilan, hingga pengesahan Pancasila 18 Agustus 1945.",
+                embedUrl: "https://www.youtube.com/embed/1T8n0E9C9jA"
+            },
+            {
+                id: "v2",
+                title: "Detik-Detik Perumusan Dasar Negara oleh Pendiri Bangsa",
+                desc: "Kisah keteladanan musyawarah Ir. Soekarno, Moh. Hatta, Soepomo, dan Muh. Yamin.",
+                embedUrl: "https://www.youtube.com/embed/q1iF2c1w8wQ"
+            }
+        ];
+
+        // =========================================================
+        // BANK SOAL KUIS INTERAKTIF (15 SOAL PILIHAN GANDA)
+        // =========================================================
+        let quizQuestionsBank = [
+            { q: "Badan yang dibentuk Jepang pada 1 Maret 1945 untuk mempersiapkan kemerdekaan Indonesia adalah...", opts: ["PPKI", "BPUPKI", "PETA", "PUTERA"], ans: 1, exp: "BPUPKI (Dokuritsu Junbi Cosakai) dibentuk 1 Maret 1945 untuk menyelidiki persiapan kemerdekaan." },
+            { q: "Nama Jepang dari BPUPKI adalah...", opts: ["Dokuritsu Junbi Inkai", "Dokuritsu Junbi Cosakai", "Seinendan", "Keibodan"], ans: 1, exp: "Dokuritsu Junbi Cosakai berarti Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan." },
+            { q: "Siapakah tokoh yang menjabat sebagai Ketua BPUPKI?", opts: ["Ir. Soekarno", "Dr. K.R.T. Radjiman Wedyodiningrat", "R.P. Soeroso", "Drs. Mohammad Hatta"], ans: 1, exp: "Dr. K.R.T. Radjiman Wedyodiningrat ditunjuk sebagai Ketua BPUPKI." },
+            { q: "Sidang pertama BPUPKI berlangsung pada tanggal...", opts: ["29 Mei – 1 Juni 1945", "10 – 17 Juli 1945", "17 – 18 Agustus 1945", "1 – 22 Juni 1945"], ans: 0, exp: "Sidang pertama BPUPKI membahas dasar negara pada 29 Mei – 1 Juni 1945." },
+            { q: "Tokoh yang menyampaikan usulan dasar negara pada tanggal 31 Mei 1945 adalah...", opts: ["Ir. Soekarno", "Mr. Muhammad Yamin", "Prof. Dr. Mr. Soepomo", "Mr. Ahmad Soebardjo"], ans: 2, exp: "Prof. Dr. Mr. Soepomo berpidato pada 31 Mei 1945 tentang negara integralistik." },
+            { q: "Istilah 'Pancasila' pertama kali dikemukakan oleh Ir. Soekarno pada tanggal...", opts: ["29 Mei 1945", "31 Mei 1945", "1 Juni 1945", "22 Juni 1945"], ans: 2, exp: "Pada 1 Juni 1945, Ir. Soekarno mengusulkan nama Pancasila." },
+            { q: "Panitia kecil beranggotakan 9 orang yang merumuskan Piagam Jakarta diketuai oleh...", opts: ["Drs. Mohammad Hatta", "Mr. Muhammad Yamin", "Ir. Soekarno", "K.H. Wahid Hasyim"], ans: 2, exp: "Panitia Sembilan diketuai oleh Ir. Soekarno." },
+            { q: "Piagam Jakarta berhasil dirumuskan oleh Panitia Sembilan pada tanggal...", opts: ["1 Juni 1945", "22 Juni 1945", "14 Juli 1945", "18 Agustus 1945"], ans: 1, exp: "Piagam Jakarta disepakati pada 22 Juni 1945." },
+            { q: "Berikut ini yang BUKAN merupakan anggota Panitia Sembilan adalah...", opts: ["H. Agus Salim", "Mr. A.A. Maramis", "Prof. Dr. Mr. Soepomo", "Abdul Kahar Muzakir"], ans: 2, exp: "Prof. Dr. Mr. Soepomo bukan anggota Panitia Sembilan, melainkan ketua Panitia Kecil Perancang UUD." },
+            { q: "Fokus utama Sidang Kedua BPUPKI (10–17 Juli 1945) adalah membahas...", opts: ["Dasar negara", "Rancangan Undang-Undang Dasar", "Pembentukan kabinet", "Teks Proklamasi"], ans: 1, exp: "Sidang kedua BPUPKI fokus menyusun rancangan UUD." },
+            { q: "Badan yang dibentuk pada 7 Agustus 1945 sebagai pengganti BPUPKI adalah...", opts: ["KNIP", "PPKI", "MPRS", "BKR"], ans: 1, exp: "PPKI (Dokuritsu Junbi Inkai) dibentuk 7 Agustus 1945." },
+            { q: "Perubahan rumusan sila pertama Piagam Jakarta menjadi 'Ketuhanan Yang Maha Esa' bertujuan untuk...", opts: ["Mempercepat sidang", "Menjaga persatuan dan keutuhan bangsa", "Mengikuti aturan Jepang", "Mengubah seluruh isi UUD"], ans: 1, exp: "Perubahan dilakukan demi menjaga persatuan bangsa dari berbagai agama dan wilayah." },
+            { q: "Rumusan Pancasila yang sah dan berlaku hingga sekarang tercantum dalam...", opts: ["Dekrit Presiden 5 Juli 1959", "Pembukaan UUD 1945 alinea keempat", "Batang Tubuh UUD 1945 Pasal 1", "Teks Proklamasi"], ans: 1, exp: "Rumusan sah Pancasila terdapat pada alinea keempat Pembukaan UUD 1945." },
+            { q: "Sikap para pendiri bangsa dalam merumuskan Pancasila yang patut kita teladani adalah...", opts: ["Memaksakan kehendak golongan", "Mengutamakan musyawarah dan persatuan", "Menolak pendapat orang lain", "Mementingkan daerah sendiri"], ans: 1, exp: "Para pendiri bangsa mengutamakan musyawarah mufakat dan persatuan." },
+            { q: "Pengesahan UUD 1945 dan penetapan Pancasila sebagai dasar negara terjadi pada tanggal...", opts: ["1 Juni 1945", "22 Juni 1945", "17 Agustus 1945", "18 Agustus 1945"], ans: 3, exp: "PPKI mengesahkan UUD 1945 dan Pancasila pada 18 Agustus 1945." }
+        ];
+
+        // =========================================================
+        // BANK SOAL EVALUASI AKHIR (10 PG + 5 BENAR/SALAH)
+        // =========================================================
+        const evaluationQuestionsBank = [
+            // 10 Pilihan Ganda
+            { type: "pg", q: "Janji kemerdekaan kepada Indonesia yang menjadi latar belakang pembentukan BPUPKI diucapkan oleh Perdana Menteri Jepang bernama...", opts: ["Hideki Tojo", "Kuniaki Koiso", "Kumakichi Harada", "Hirohito"], ans: 1, exp: "PM Kuniaki Koiso mengucapkan janji kemerdekaan pada 7 September 1944." },
+            { type: "pg", q: "Salah satu usulan dasar negara yang disampaikan oleh Mr. Muhammad Yamin pada 29 Mei 1945 adalah...", opts: ["Persatuan", "Peri Kebangsaan", "Internasionalisme", "Kekeluargaan"], ans: 1, exp: "Muhammad Yamin mengusulkan Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, dan Kesejahteraan Rakyat." },
+            { type: "pg", q: "Dalam pidatonya pada 1 Juni 1945, Ir. Soekarno menawarkan apabila kelima sila diperas menjadi satu sila (Ekasila), maka intinya adalah...", opts: ["Ketuhanan", "Gotong Royong", "Kebangsaan", "Keadilan"], ans: 1, exp: "Ekasila yang ditawarkan Ir. Soekarno adalah Gotong Royong." },
+            { type: "pg", q: "Perbedaan utama antara rumusan Pancasila dalam Piagam Jakarta dengan Pembukaan UUD 1945 terletak pada...", opts: ["Sila pertama", "Sila kedua", "Sila ketiga", "Sila kelima"], ans: 0, exp: "Perubahan terjadi pada sila pertama menjadi 'Ketuhanan Yang Maha Esa'." },
+            { type: "pg", q: "Tokoh ulama dari Nahdlatul Ulama yang menjadi anggota Panitia Sembilan adalah...", opts: ["Abdul Kahar Muzakir", "K.H. Wahid Hasyim", "Abikoesno Tjokrosoejoso", "H. Agus Salim"], ans: 1, exp: "K.H. Wahid Hasyim merupakan tokoh ulama NU dalam Panitia Sembilan." },
+            { type: "pg", q: "Bentuk negara Indonesia yang disepakati dalam Sidang Kedua BPUPKI adalah...", opts: ["Kerajaan", "Serikat", "Republik", "Persemakmuran"], ans: 2, exp: "Mayoritas anggota BPUPKI menyepakati bentuk negara Republik." },
+            { type: "pg", q: "Siapakah yang mengetuai Panitia Kecil Perancang UUD dalam Sidang Kedua BPUPKI?", opts: ["Ir. Soekarno", "Prof. Dr. Mr. Soepomo", "Drs. Mohammad Hatta", "Mr. A.A. Maramis"], ans: 1, exp: "Prof. Dr. Mr. Soepomo mengetuai Panitia Kecil Perancang UUD." },
+            { type: "pg", q: "Tokoh yang menyampaikan keberatan masyarakat Indonesia Timur terkait tujuh kata pada sila pertama Piagam Jakarta kepada tokoh Islam adalah...", opts: ["Ir. Soekarno", "Drs. Mohammad Hatta", "Mr. Ahmad Soebardjo", "Mr. Muhammad Yamin"], ans: 1, exp: "Drs. Mohammad Hatta mengajak tokoh Islam bermusyawarah pada pagi 18 Agustus 1945." },
+            { type: "pg", q: "Selain mengesahkan UUD 1945, Sidang PPKI tanggal 18 Agustus 1945 juga memutuskan...", opts: ["Membubarkan tentara Jepang", "Memilih Ir. Soekarno sebagai Presiden dan Drs. Moh. Hatta sebagai Wakil Presiden", "Membentuk provinsi di seluruh Indonesia", "Menetapkan lagu Indonesia Raya"], ans: 1, exp: "Sidang PPKI 18 Agustus 1945 memilih Presiden dan Wakil Presiden RI pertama." },
+            { type: "pg", q: "Contoh penerapan semangat para pendiri bangsa di lingkungan sekolah kelas VII adalah...", opts: ["Hanya berteman dengan yang satu suku", "Menghargai pendapat teman saat musyawarah kelas", "Memaksakan pilihan ketua kelas", "Mengejek perbedaan agama teman"], ans: 1, exp: "Menghargai perbedaan pendapat dalam musyawarah mencerminkan nilai Pancasila." },
+            // 5 Benar / Salah
+            { type: "bs", q: "BPUPKI dibentuk oleh Jepang karena Jepang sudah memenangkan Perang Dunia II.", opts: ["Benar", "Salah"], ans: 1, exp: "SALAH. BPUPKI dibentuk karena Jepang terdesak oleh Sekutu dan ingin menarik simpati rakyat Indonesia." },
+            { type: "bs", q: "Piagam Jakarta dirumuskan oleh Panitia Sembilan pada tanggal 22 Juni 1945.", opts: ["Benar", "Salah"], ans: 0, exp: "BENAR. Piagam Jakarta disepakati pada 22 Juni 1945." },
+            { type: "bs", q: "Dr. K.R.T. Radjiman Wedyodiningrat adalah Ketua PPKI yang menggantikan Ir. Soekarno.", opts: ["Benar", "Salah"], ans: 1, exp: "SALAH. Dr. Radjiman adalah Ketua BPUPKI, sedangkan Ketua PPKI adalah Ir. Soekarno." },
+            { type: "bs", q: "Perubahan sila pertama menjadi 'Ketuhanan Yang Maha Esa' menunjukkan sikap rela berkorban demi persatuan bangsa.", opts: ["Benar", "Salah"], ans: 0, exp: "BENAR. Para tokoh bangsa mengutamakan keutuhan NKRI di atas kepentingan golongan." },
+            { type: "bs", q: "Hari Lahir Pancasila diperingati setiap tanggal 1 Juni, sedangkan pengesahannya sebagai dasar negara terjadi pada 18 Agustus 1945.", opts: ["Benar", "Salah"], ans: 0, exp: "BENAR. 1 Juni 1945 adalah pidato lahirnya istilah Pancasila, dan 18 Agustus 1945 adalah pengesahan resminya." }
+        ];
+
+        // =========================================================
+        // UTILITAS UI: TOAST, MODAL, SOUND EFFECT (WEB AUDIO API)
+        // =========================================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-indoRed text-white',
+                info: 'bg-indoNavy text-white',
+                warning: 'bg-amber-500 text-white'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                info: 'fa-circle-info',
+                warning: 'fa-triangle-exclamation'
+            };
+            const toast = document.createElement('div');
+            toast.className = `${colors[type]} px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-bold pointer-events-auto transform transition-all duration-300 translate-x-10 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-x-10', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-x-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function showModal(title, message, iconClass = 'fa-circle-info', colorClass = 'text-indoRed bg-red-100') {
+            const modal = document.getElementById('custom-modal');
+            const box = document.getElementById('custom-modal-box');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const iconEl = document.getElementById('modal-icon');
+            iconEl.className = `w-10 h-10 rounded-full flex items-center justify-center text-xl ${colorClass}`;
+            iconEl.innerHTML = `<i class="fa-solid ${iconClass}"></i>`;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                box.classList.remove('scale-95', 'opacity-0');
+            });
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            const box = document.getElementById('custom-modal-box');
+            box.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        // Efek suara sintetis tanpa file eksternal
+        function playSFX(type) {
+            if (!appState.soundEnabled) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1); // E5
+                    gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.3);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(200, ctx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(140, ctx.currentTime + 0.25);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.25);
+                } else if (type === 'win') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+                    osc.frequency.setValueAtTime(1046.5, ctx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.25, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.5);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            appState.soundEnabled = !appState.soundEnabled;
+            const btn = document.getElementById('btn-sound-toggle');
+            btn.innerHTML = appState.soundEnabled
+                ? `<i class="fa-solid fa-volume-high text-emerald-600 mr-1"></i> Suara: ON`
+                : `<i class="fa-solid fa-volume-xmark text-slate-400 mr-1"></i> Suara: OFF`;
+        }
+
+        // =========================================================
+        // NAVIGASI SINGLE PAGE APPLICATION (SPA)
+        // =========================================================
+        function navigateTo(viewName) {
+            // Proteksi halaman belajar jika belum mengisi identitas siswa
+            const publicViews = ['cover', 'identity', 'admin-login', 'admin-dashboard'];
+            if (!publicViews.includes(viewName) && !appState.student) {
+                showToast("Silakan isi identitas siswa terlebih dahulu!", "warning");
+                viewName = 'identity';
+            }
+
+            // Sembunyikan semua section
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+
+            // Tampilkan section tujuan
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) {
+                target.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Atur visibilitas navbar
+            const navbar = document.getElementById('main-navbar');
+            if (publicViews.includes(viewName)) {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+
+            // Inisialisasi konten spesifik halaman saat dibuka
+            if (viewName === 'dashboard') updateDashboardUI();
+            if (viewName === 'materials') renderChapter(appState.currentChapter);
+            if (viewName === 'videos') renderVideos();
+            if (viewName === 'figures') renderFigures();
+            if (viewName === 'timeline') renderTimeline(0);
+            if (viewName === 'quiz') initQuiz();
+            if (viewName === 'games') resetGameView();
+            if (viewName === 'evaluation') initEvaluation();
+            if (viewName === 'reflection') loadReflectionForm();
+            if (viewName === 'report') renderReport();
+        }
+
+        // =========================================================
+        // B. PENANGANAN IDENTITAS SISWA & KONEKSI GAS
+        // =========================================================
+        async function handleStudentLogin(e) {
+            e.preventDefault();
+            const nama = document.getElementById('input-nama').value.trim();
+            const kelas = document.getElementById('input-kelas').value;
+            const absen = document.getElementById('input-absen').value;
+
+            if (!nama || !kelas || !absen) {
+                showToast("Semua kolom identitas wajib diisi!", "error");
+                return;
+            }
+
+            const studentId = `SISWA-${kelas}-${absen}-${Date.now().toString().slice(-4)}`;
+            const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            appState.student = {
+                id: studentId,
+                nama: nama,
+                kelas: kelas,
+                absen: absen,
+                tanggal: today
+            };
+
+            // Update Navbar
+            document.getElementById('nav-student-name').textContent = nama;
+            document.getElementById('nav-student-class').textContent = `Kelas ${kelas} • Absen ${absen}`;
+
+            // Kirim ke Google Spreadsheet (Non-blocking agar UX tetap cepat)
+            sendToGAS('saveStudent', appState.student);
+
+            showToast(`Selamat datang, ${nama}!`, "success");
+            navigateTo('dashboard');
+        }
+
+        function updateDashboardUI() {
+            if (!appState.student) return;
+            document.getElementById('dash-student-name').textContent = appState.student.nama;
+
+            // Hitung progres keseluruhan (5 Bab = 50%, Kuis = 20%, Evaluasi = 20%, Refleksi = 10%)
+            let pct = Math.round((appState.completedChapters.length / chaptersData.length) * 50);
+            if (appState.quizResult) pct += 20;
+            if (appState.evalResult) pct += 20;
+            if (appState.reflection) pct += 10;
+
+            document.getElementById('nav-progress-text').textContent = `${pct}%`;
+            document.getElementById('nav-progress-bar').style.width = `${pct}%`;
+            document.getElementById('dash-progress-pct').textContent = `${pct}%`;
+            document.getElementById('dash-progress-bar').style.width = `${pct}%`;
+            document.getElementById('dash-progress-detail').textContent = `${appState.completedChapters.length} dari 5 Bab Materi Selesai`;
+
+            // Update status kartu menu
+            document.getElementById('card-materi-status').textContent = `Selesai (${appState.completedChapters.length}/5 Bab)`;
+            if (appState.quizResult) document.getElementById('card-quiz-status').textContent = `Skor: ${appState.quizResult.skor}`;
+            const totalGame = appState.gameScores.timeline + appState.gameScores.tokoh + appState.gameScores.siapaAku;
+            if (totalGame > 0) document.getElementById('card-game-status').textContent = `Total Poin: ${totalGame}`;
+            if (appState.evalResult) document.getElementById('card-eval-status').textContent = `Nilai: ${appState.evalResult.nilai}`;
+            if (appState.reflection) document.getElementById('card-refl-status').textContent = `Sudah Diisi ✓`;
+        }
+
+        // =========================================================
+        // D. MATERI PEMBELAJARAN (5 BAB)
+        // =========================================================
+        function renderChapter(index) {
+            appState.currentChapter = index;
+            const ch = chaptersData[index];
+
+            // Render Tab Bab
+            const tabsEl = document.getElementById('chapter-tabs');
+            tabsEl.innerHTML = chaptersData.map((item, idx) => {
+                const isDone = appState.completedChapters.includes(idx);
+                const isActive = idx === index;
+                return `
+                    <button onclick="renderChapter(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 ${
+                        isActive ? 'bg-indoRed text-white shadow' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                    }">
+                        <span>${item.shortTitle}</span>
+                        ${isDone ? '<i class="fa-solid fa-circle-check text-emerald-400"></i>' : ''}
+                    </button>
+                `;
+            }).join('');
+
+            // Render Konten Bab
+            const container = document.getElementById('chapter-content-container');
+            const isLastChapter = index === chaptersData.length - 1;
+
+            container.innerHTML = `
+                <div class="bg-gradient-to-r from-indoNavy to-indoBlue p-6 sm:p-8 text-white">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-3 py-1 rounded-full bg-white/15 text-indoGold text-xs font-extrabold">MATERI ${index + 1} DARI ${chaptersData.length}</span>
+                        ${appState.completedChapters.includes(index) ? '<span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-200 text-xs font-bold"><i class="fa-solid fa-check mr-1"></i> Bab Selesai</span>' : ''}
+                    </div>
+                    <h2 class="text-xl sm:text-3xl font-extrabold">${ch.title}</h2>
+                    <p class="text-xs sm:text-sm text-slate-200 mt-1">${ch.subtitle}</p>
+                </div>
+
+                <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Kolom Kiri: Penjelasan Utama -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <div class="prose max-w-none text-slate-700 text-sm sm:text-base leading-relaxed">
+                            ${ch.content}
+                        </div>
+
+                        <!-- Informasi Penting -->
+                        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5">
+                            <h4 class="text-sm font-extrabold text-indoBlue mb-2.5 flex items-center gap-2">
+                                <i class="fa-solid fa-bookmark"></i> Informasi Penting
+                            </h4>
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+                                ${ch.importantInfo.map(info => `<li>${info}</li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <!-- Pertanyaan Pemahaman Bab -->
+                        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5">
+                            <span class="text-xs font-extrabold text-indoRed uppercase">Cek Pemahaman Bab ${index + 1}</span>
+                            <p class="text-sm font-bold text-slate-800 mt-1 mb-3">${ch.question.text}</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="chapter-q-options">
+                                ${ch.question.options.map((opt, oIdx) => `
+                                    <button onclick="checkChapterQuestion(${index}, ${oIdx})" class="p-3 rounded-xl bg-white border border-slate-300 hover:border-indoBlue text-left text-xs sm:text-sm font-semibold text-slate-700 transition">
+                                        ${String.fromCharCode(65 + oIdx)}. ${opt}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <div id="chapter-q-feedback" class="mt-3 text-xs font-bold hidden"></div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Ilustrasi Sejarah & Fakta -->
+                    <div class="lg:col-span-4 space-y-5">
+                        <!-- Ilustrasi SVG Tematik -->
+                        <div class="bg-gradient-to-br from-amber-50 to-red-50 border border-amber-200 rounded-2xl p-5 text-center">
+                            <div class="w-20 h-20 rounded-2xl bg-indoRed text-indoGold mx-auto flex items-center justify-center text-4xl shadow-md mb-3">
+                                <i class="fa-solid ${index === 0 ? 'fa-landmark-flag' : index === 1 ? 'fa-microphone-lines' : index === 2 ? 'fa-scroll' : index === 3 ? 'fa-book-atlas' : 'fa-flag'}"></i>
+                            </div>
+                            <h5 class="font-bold text-slate-800 text-sm">Arsip Sejarah Nasional</h5>
+                            <p class="text-xs text-slate-500 mt-1">Dokumentasi Peristiwa Tahun 1945</p>
+                        </div>
+
+                        <!-- Fakta Sejarah -->
+                        <div class="bg-amber-50 border-l-4 border-indoGold rounded-r-2xl p-5">
+                            <h4 class="text-xs font-extrabold text-amber-800 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                <i class="fa-solid fa-lightbulb text-indoGold"></i> Tahukah Kamu? (Fakta Sejarah)
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${ch.historicalFact}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Navigasi Bab -->
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <button onclick="renderChapter(${Math.max(0, index - 1)})" ${index === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm disabled:opacity-40 hover:bg-slate-100 transition">
+                        <i class="fa-solid fa-chevron-left mr-1"></i> Bab Sebelumnya
+                    </button>
+
+                    <button onclick="completeAndNextChapter(${index})" class="px-6 py-2.5 rounded-xl bg-indoRed hover:bg-indoDarkRed text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2">
+                        <span>${isLastChapter ? 'Selesai & Kembali ke Dashboard' : 'Materi Berikutnya'}</span>
+                        <i class="fa-solid ${isLastChapter ? 'fa-check-double' : 'fa-arrow-right'}"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function checkChapterQuestion(chIdx, optIdx) {
+            const ch = chaptersData[chIdx];
+            const fb = document.getElementById('chapter-q-feedback');
+            fb.classList.remove('hidden');
+            if (optIdx === ch.question.answer) {
+                playSFX('correct');
+                fb.className = "mt-3 text-xs font-bold text-emerald-700 bg-emerald-100 p-3 rounded-xl";
+                fb.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Tepat sekali! Jawabanmu benar.`;
+            } else {
+                playSFX('wrong');
+                fb.className = "mt-3 text-xs font-bold text-indoRed bg-red-100 p-3 rounded-xl";
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Kurang tepat, coba baca kembali materi di atas dan pilih jawaban lain.`;
+            }
+        }
+
+        function completeAndNextChapter(index) {
+            if (!appState.completedChapters.includes(index)) {
+                appState.completedChapters.push(index);
+                const pct = Math.round((appState.completedChapters.length / chaptersData.length) * 100);
+                sendToGAS('saveProgress', {
+                    studentId: appState.student.id,
+                    bab: chaptersData[index].shortTitle,
+                    status: 'Selesai',
+                    persentase: pct
+                });
+                showToast(`${chaptersData[index].shortTitle} ditandai selesai!`, "success");
+            }
+
+            if (index < chaptersData.length - 1) {
+                renderChapter(index + 1);
+            } else {
+                navigateTo('dashboard');
+            }
+        }
+
+        // =========================================================
+        // E. TIMELINE SEJARAH INTERAKTIF
+        // =========================================================
+        function renderTimeline(activeIdx) {
+            const btnContainer = document.getElementById('timeline-buttons');
+            btnContainer.innerHTML = timelineData.map((item, idx) => `
+                <button onclick="renderTimeline(${idx})" class="px-4 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap transition border-2 ${
+                    idx === activeIdx
+                    ? 'bg-teal-600 text-white border-teal-600 shadow-md scale-105'
+                    : 'bg-white text-slate-700 border-slate-200 hover:border-teal-400'
+                }">
+                    <i class="fa-regular fa-calendar mr-1.5"></i>${item.date}
+                </button>
+            `).join('');
+
+            const ev = timelineData[activeIdx];
+            document.getElementById('timeline-detail-box').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-4 flex flex-col items-center justify-center bg-gradient-to-br from-teal-600 to-indoNavy text-white rounded-2xl p-6 text-center shadow-inner">
+                        <span class="text-xs font-bold uppercase tracking-widest text-teal-200">Peristiwa Sejarah</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-indoGold my-2">${ev.date}</h3>
+                        <span class="text-xs bg-white/15 px-3 py-1 rounded-full"><i class="fa-solid fa-location-dot mr-1"></i> ${ev.place}</span>
+                    </div>
+                    <div class="md:col-span-8">
+                        <h4 class="text-xl font-extrabold text-indoNavy mb-2">${ev.title}</h4>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-4">${ev.desc}</p>
+                        <div class="flex gap-2">
+                            <button onclick="renderTimeline(${Math.max(0, activeIdx - 1)})" ${activeIdx === 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold disabled:opacity-40">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> Sebelumnya
+                            </button>
+                            <button onclick="renderTimeline(${Math.min(timelineData.length - 1, activeIdx + 1)})" ${activeIdx === timelineData.length - 1 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold disabled:opacity-40">
+                                Berikutnya <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================
+        // F. GALERI TOKOH SEJARAH
+        // =========================================================
+        function renderFigures() {
+            const grid = document.getElementById('figures-grid');
+            grid.innerHTML = figuresData.map((fig, idx) => `
+                <div onclick="openFigureModal(${idx})" class="group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-xl hover:border-indigo-500 transition cursor-pointer text-center flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-indoNavy to-indigo-700 text-indoGold font-heading font-extrabold text-2xl flex items-center justify-center mb-3 shadow-md group-hover:scale-110 transition">
+                        ${fig.initials}
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-sm group-hover:text-indigo-600 transition">${fig.name}</h4>
+                    <p class="text-[11px] text-slate-500 mt-1 line-clamp-2">${fig.role}</p>
+                    <span class="mt-3 text-[11px] font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">Lihat Profil</span>
+                </div>
+            `).join('');
+        }
+
+        function openFigureModal(idx) {
+            const fig = figuresData[idx];
+            document.getElementById('fig-modal-avatar').textContent = fig.initials;
+            document.getElementById('fig-modal-role').textContent = fig.role;
+            document.getElementById('fig-modal-name').textContent = fig.name;
+            document.getElementById('fig-modal-bio').textContent = fig.bio;
+            document.getElementById('fig-modal-contrib').textContent = fig.contrib;
+
+            const m = document.getElementById('figure-detail-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeFigureModal() {
+            const m = document.getElementById('figure-detail-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // =========================================================
+        // G. VIDEO PEMBELAJARAN
+        // =========================================================
+        function renderVideos() {
+            const container = document.getElementById('video-list-container');
+            container.innerHTML = videosData.map(v => `
+                <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                    <div class="aspect-video w-full bg-slate-900">
+                        <iframe class="w-full h-full" src="${v.embedUrl}" title="${v.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-slate-800 text-base">${v.title}</h4>
+                        <p class="text-xs text-slate-600 mt-1">${v.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================
+        // H. GAME EDUKASI (3 PERMAINAN INTERAKTIF)
+        // =========================================================
+        function resetGameView() {
+            document.getElementById('game-selector').classList.remove('hidden');
+            document.getElementById('game-arena').classList.add('hidden');
+        }
+
+        function startGame(gameNumber) {
+            document.getElementById('game-selector').classList.add('hidden');
+            const arena = document.getElementById('game-arena');
+            arena.classList.remove('hidden');
+
+            if (gameNumber === 1) renderGameTimeline(arena);
+            if (gameNumber === 2) renderGameTebakTokoh(arena);
+            if (gameNumber === 3) renderGameSiapaAku(arena);
+        }
+
+        // GAME 1: SUSUN TIMELINE (Drag & Drop + Tombol Naik/Turun untuk Mobile)
+        let currentTimelineOrder = [];
+        function renderGameTimeline(arena) {
+            const events = [
+                { id: 1, text: "Pembentukan BPUPKI (1 Maret 1945)" },
+                { id: 2, text: "Pidato Ir. Soekarno tentang Pancasila (1 Juni 1945)" },
+                { id: 3, text: "Perumusan Piagam Jakarta oleh Panitia Sembilan (22 Juni 1945)" },
+                { id: 4, text: "Sidang Kedua BPUPKI membahas Rancangan UUD (10–17 Juli 1945)" },
+                { id: 5, text: "Pengesahan UUD 1945 dan Pancasila oleh PPKI (18 Agustus 1945)" }
+            ];
+            // Acak urutan awal
+            currentTimelineOrder = [...events].sort(() => Math.random() - 0.5);
+
+            const drawList = () => {
+                arena.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <span class="text-xs font-extrabold text-emerald-600 uppercase">Game 1 • Susun Kronologi</span>
+                            <h3 class="text-xl font-extrabold text-indoNavy">Susun Timeline Sejarah Pancasila</h3>
+                        </div>
+                        <button onclick="resetGameView()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-600">Pilih Game Lain</button>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 mb-4">Seret (drag & drop) atau gunakan tombol panah <i class="fa-solid fa-arrow-up"></i> <i class="fa-solid fa-arrow-down"></i> untuk mengurutkan peristiwa dari yang <strong>paling awal (atas)</strong> hingga <strong>paling akhir (bawah)</strong>!</p>
+
+                    <div id="sortable-timeline" class="space-y-2.5 mb-6">
+                        ${currentTimelineOrder.map((ev, idx) => `
+                            <div draggable="true" data-idx="${idx}" class="timeline-drag-item flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 cursor-move hover:border-emerald-400 transition">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-lg bg-indoNavy text-white font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+                                    <span class="text-xs sm:text-sm font-bold text-slate-800">${ev.text}</span>
+                                </div>
+                                <div class="flex gap-1 shrink-0">
+                                    <button onclick="moveTimelineItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-white border border-slate-300 text-slate-600 disabled:opacity-30 hover:bg-emerald-50"><i class="fa-solid fa-arrow-up text-xs"></i></button>
+                                    <button onclick="moveTimelineItem(${idx}, 1)" ${idx === currentTimelineOrder.length - 1 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-white border border-slate-300 text-slate-600 disabled:opacity-30 hover:bg-emerald-50"><i class="fa-solid fa-arrow-down text-xs"></i></button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div id="game1-result" class="hidden mb-4"></div>
+
+                    <button onclick="checkGameTimeline()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition">
+                        Periksa Urutan Timeline
+                    </button>
+                `;
+
+                // Setup HTML5 Drag & Drop
+                let dragSrcIdx = null;
+                document.querySelectorAll('.timeline-drag-item').forEach(el => {
+                    el.addEventListener('dragstart', function() {
+                        dragSrcIdx = Number(this.dataset.idx);
+                        this.classList.add('opacity-50');
+                    });
+                    el.addEventListener('dragend', function() {
+                        this.classList.remove('opacity-50');
+                    });
+                    el.addEventListener('dragover', e => e.preventDefault());
+                    el.addEventListener('drop', function(e) {
+                        e.preventDefault();
+                        const targetIdx = Number(this.dataset.idx);
+                        if (dragSrcIdx !== null && dragSrcIdx !== targetIdx) {
+                            const moved = currentTimelineOrder.splice(dragSrcIdx, 1)[0];
+                            currentTimelineOrder.splice(targetIdx, 0, moved);
+                            drawList();
+                        }
+                    });
+                });
+            };
+
+            window.moveTimelineItem = (idx, dir) => {
+                const newIdx = idx + dir;
+                if (newIdx < 0 || newIdx >= currentTimelineOrder.length) return;
+                const temp = currentTimelineOrder[idx];
+                currentTimelineOrder[idx] = currentTimelineOrder[newIdx];
+                currentTimelineOrder[newIdx] = temp;
+                drawList();
+            };
+
+            window.checkGameTimeline = () => {
+                let correctCount = 0;
+                currentTimelineOrder.forEach((item, idx) => {
+                    if (item.id === idx + 1) correctCount++;
+                });
+                const score = correctCount * 20;
+                appState.gameScores.timeline = Math.max(appState.gameScores.timeline, score);
+
+                const resBox = document.getElementById('game1-result');
+                resBox.classList.remove('hidden');
+                if (correctCount === 5) {
+                    playSFX('win');
+                    resBox.className = "p-4 rounded-2xl bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-bold mb-4";
+                    resBox.innerHTML = `<i class="fa-solid fa-trophy text-indoGold mr-1"></i> Luar Biasa! Semua urutan benar! Skor kamu: <strong>100 Poin</strong>.`;
+                    sendToGAS('saveGame', { studentId: appState.student.id, nama: appState.student.nama, jenisGame: 'Susun Timeline', skor: 100 });
+                } else {
+                    playSFX('wrong');
+                    resBox.className = "p-4 rounded-2xl bg-amber-100 text-amber-800 text-xs sm:text-sm font-bold mb-4";
+                    resBox.innerHTML = `Kamu menempatkan <strong>${correctCount} dari 5</strong> peristiwa di posisi yang tepat (Skor sementara: ${score}). Coba susun ulang hingga benar semua!`;
+                }
+            };
+
+            drawList();
+        }
+
+        // GAME 2: TEBAK TOKOH
+        function renderGameTebakTokoh(arena) {
+            const rounds = [
+                { initials: "RW", clue: "Saya adalah Ketua BPUPKI yang mengajukan pertanyaan tentang apa dasar negara Indonesia merdeka pada pembukaan sidang pertama.", options: ["Dr. K.R.T. Radjiman Wedyodiningrat", "R.P. Soeroso", "Prof. Dr. Soepomo", "Ir. Soekarno"], ans: 0, exp: "Dr. K.R.T. Radjiman Wedyodiningrat memimpin jalannya sidang BPUPKI." },
+                { initials: "MY", clue: "Saya adalah pembicara pertama dalam Sidang BPUPKI tanggal 29 Mei 1945 dan juga tokoh yang memberi nama 'Piagam Jakarta'.", options: ["Ahmad Soebardjo", "Mr. Muhammad Yamin", "A.A. Maramis", "H. Agus Salim"], ans: 1, exp: "Mr. Muhammad Yamin mengusulkan dasar negara pada 29 Mei 1945." },
+                { initials: "MH", clue: "Saya adalah Wakil Ketua PPKI yang mengajak tokoh-tokoh Islam bermusyawarah pada pagi 18 Agustus 1945 demi persatuan bangsa.", options: ["Ir. Soekarno", "K.H. Wahid Hasyim", "Drs. Mohammad Hatta", "Abikoesno"], ans: 2, exp: "Drs. Mohammad Hatta berperan besar menjaga persatuan melalui musyawarah sila pertama." }
+            ];
+            let step = 0;
+            let score = 0;
+
+            const renderStep = () => {
+                if (step >= rounds.length) {
+                    appState.gameScores.tokoh = Math.max(appState.gameScores.tokoh, score);
+                    sendToGAS('saveGame', { studentId: appState.student.id, nama: appState.student.nama, jenisGame: 'Tebak Tokoh', skor: score });
+                    playSFX('win');
+                    arena.innerHTML = `
+                        <div class="text-center py-6">
+                            <div class="w-20 h-20 rounded-full bg-indigo-100 text-indigo-600 text-4xl flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-medal"></i></div>
+                            <h3 class="text-2xl font-extrabold text-indoNavy">Permainan Tebak Tokoh Selesai!</h3>
+                            <p class="text-base font-bold text-indigo-600 mt-2">Skor Akhir Kamu: ${score} / 100</p>
+                            <button onclick="resetGameView()" class="mt-6 px-6 py-3 rounded-xl bg-indoNavy text-white font-bold text-sm">Kembali ke Daftar Game</button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const r = rounds[step];
+                arena.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-extrabold text-indigo-600 uppercase">Game 2 • Tebak Tokoh (${step + 1}/${rounds.length})</span>
+                        <span class="text-xs font-bold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full">Skor: ${score}</span>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center mb-5">
+                        <div class="w-16 h-16 rounded-full bg-indoNavy text-indoGold font-extrabold text-xl flex items-center justify-center mx-auto mb-3 shadow">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <p class="text-sm sm:text-base font-semibold text-slate-800 italic">"${r.clue}"</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="g2-opts">
+                        ${r.options.map((opt, idx) => `
+                            <button onclick="answerGame2(${idx})" class="p-3.5 rounded-xl bg-white border-2 border-slate-200 hover:border-indigo-500 font-bold text-xs sm:text-sm text-slate-700 transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="g2-fb" class="hidden mt-4 p-4 rounded-xl text-xs font-bold"></div>
+                `;
+            };
+
+            window.answerGame2 = (idx) => {
+                const r = rounds[step];
+                const fb = document.getElementById('g2-fb');
+                fb.classList.remove('hidden');
+                document.querySelectorAll('#g2-opts button').forEach(b => b.disabled = true);
+
+                if (idx === r.ans) {
+                    playSFX('correct');
+                    score += (step === 2 ? 40 : 30);
+                    fb.className = "mt-4 p-4 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800";
+                    fb.innerHTML = `<i class="fa-solid fa-check-circle mr-1"></i> Benar! ${r.exp}`;
+                } else {
+                    playSFX('wrong');
+                    fb.className = "mt-4 p-4 rounded-xl text-xs font-bold bg-red-100 text-indoRed";
+                    fb.innerHTML = `<i class="fa-solid fa-times-circle mr-1"></i> Kurang tepat. Jawaban yang benar: ${r.options[r.ans]}. ${r.exp}`;
+                }
+
+                setTimeout(() => {
+                    step++;
+                    renderStep();
+                }, 2000);
+            };
+
+            renderStep();
+        }
+
+        // GAME 3: SIAPA AKU?
+        function renderGameSiapaAku(arena) {
+            const riddles = [
+                {
+                    clues: ["Aku adalah sebuah dokumen bersejarah.", "Aku dirumuskan pada tanggal 22 Juni 1945 oleh Panitia Sembilan.", "Namaku diambil dari nama ibu kota negara Indonesia."],
+                    options: ["Teks Proklamasi", "Piagam Jakarta", "Supersemar", "Sumpah Pemuda"],
+                    ans: 1,
+                    exp: "Piagam Jakarta (Jakarta Charter) dirumuskan Panitia Sembilan pada 22 Juni 1945."
+                },
+                {
+                    clues: ["Aku adalah sebuah badan yang dibentuk pada 7 Agustus 1945.", "Aku menggantikan tugas BPUPKI setelah dibubarkan.", "Pada 18 Agustus 1945, akulah yang mengesahkan UUD 1945 dan Pancasila."],
+                    options: ["KNIP", "BKR", "PPKI", "PETA"],
+                    ans: 2,
+                    exp: "PPKI (Panitia Persiapan Kemerdekaan Indonesia) mengesahkan UUD 1945 pada 18 Agustus 1945."
+                },
+                {
+                    clues: ["Aku adalah salah satu sila dalam Pancasila.", "Dalam Piagam Jakarta, rumusanku memiliki tujuh kata tambahan.", "Pada 18 Agustus 1945, rumusanku disepakati menjadi 'Ketuhanan Yang Maha Esa'."],
+                    options: ["Sila Pertama", "Sila Kedua", "Sila Ketiga", "Sila Kelima"],
+                    ans: 0,
+                    exp: "Sila pertama mengalami penyempurnaan kalimat demi persatuan seluruh rakyat Indonesia."
+                }
+            ];
+            let step = 0;
+            let score = 0;
+
+            const renderRiddle = () => {
+                if (step >= riddles.length) {
+                    appState.gameScores.siapaAku = Math.max(appState.gameScores.siapaAku, score);
+                    sendToGAS('saveGame', { studentId: appState.student.id, nama: appState.student.nama, jenisGame: 'Siapa Aku', skor: score });
+                    playSFX('win');
+                    arena.innerHTML = `
+                        <div class="text-center py-6">
+                            <div class="w-20 h-20 rounded-full bg-amber-100 text-amber-600 text-4xl flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-crown"></i></div>
+                            <h3 class="text-2xl font-extrabold text-indoNavy">Tantangan 'Siapa Aku?' Selesai!</h3>
+                            <p class="text-base font-bold text-amber-600 mt-2">Skor Akhir Kamu: ${score} / 100</p>
+                            <button onclick="resetGameView()" class="mt-6 px-6 py-3 rounded-xl bg-indoNavy text-white font-bold text-sm">Kembali ke Daftar Game</button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const rd = riddles[step];
+                arena.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-extrabold text-amber-600 uppercase">Game 3 • Siapa Aku? (${step + 1}/${riddles.length})</span>
+                        <span class="text-xs font-bold bg-amber-50 text-amber-700 px-3 py-1 rounded-full">Skor: ${score}</span>
+                    </div>
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 mb-5 space-y-2">
+                        <h4 class="text-sm font-extrabold text-amber-900 mb-2"><i class="fa-solid fa-magnifying-glass mr-1"></i> Bacalah 3 Petunjuk Berikut:</h4>
+                        ${rd.clues.map((c, i) => `<p class="text-xs sm:text-sm font-semibold text-slate-700">Petunjuk ${i + 1}: ${c}</p>`).join('')}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="g3-opts">
+                        ${rd.options.map((opt, idx) => `
+                            <button onclick="answerGame3(${idx})" class="p-3.5 rounded-xl bg-white border-2 border-slate-200 hover:border-amber-500 font-bold text-xs sm:text-sm text-slate-700 transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="g3-fb" class="hidden mt-4 p-4 rounded-xl text-xs font-bold"></div>
+                `;
+            };
+
+            window.answerGame3 = (idx) => {
+                const rd = riddles[step];
+                const fb = document.getElementById('g3-fb');
+                fb.classList.remove('hidden');
+                document.querySelectorAll('#g3-opts button').forEach(b => b.disabled = true);
+
+                if (idx === rd.ans) {
+                    playSFX('correct');
+                    score += (step === 2 ? 40 : 30);
+                    fb.className = "mt-4 p-4 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800";
+                    fb.innerHTML = `<i class="fa-solid fa-check-circle mr-1"></i> Tepat! ${rd.exp}`;
+                } else {
+                    playSFX('wrong');
+                    fb.className = "mt-4 p-4 rounded-xl text-xs font-bold bg-red-100 text-indoRed";
+                    fb.innerHTML = `<i class="fa-solid fa-times-circle mr-1"></i> Belum tepat. Jawabannya adalah ${rd.options[rd.ans]}. ${rd.exp}`;
+                }
+
+                setTimeout(() => {
+                    step++;
+                    renderRiddle();
+                }, 2000);
+            };
+
+            renderRiddle();
+        }
+
+        // =========================================================
+        // I. KUIS INTERAKTIF (15 SOAL ACAK, 1 SOAL PER HALAMAN)
+        // =========================================================
+        let activeQuizList = [];
+        let quizIndex = 0;
+        let quizCorrect = 0;
+        let quizAnsweredCurrent = false;
+
+        function initQuiz() {
+            // Acak urutan soal & pilihan jawaban
+            activeQuizList = quizQuestionsBank
+                .map(item => {
+                    const mappedOpts = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+                    mappedOpts.sort(() => Math.random() - 0.5);
+                    return { q: item.q, opts: mappedOpts, exp: item.exp };
+                })
+                .sort(() => Math.random() - 0.5);
+
+            quizIndex = 0;
+            quizCorrect = 0;
+            renderQuizStep();
+        }
+
+        function renderQuizStep() {
+            const container = document.getElementById('quiz-container');
+            if (quizIndex >= activeQuizList.length) {
+                const total = activeQuizList.length;
+                const wrong = total - quizCorrect;
+                const score = Math.round((quizCorrect / total) * 100);
+                const today = new Date().toLocaleDateString('id-ID');
+
+                appState.quizResult = { skor: score, benar: quizCorrect, salah: wrong, tanggal: today };
+                sendToGAS('saveQuiz', {
+                    studentId: appState.student.id,
+                    nama: appState.student.nama,
+                    kelas: appState.student.kelas,
+                    skor: score,
+                    benar: quizCorrect,
+                    salah: wrong,
+                    tanggal: today
+                });
+
+                playSFX('win');
+                container.innerHTML = `
+                    <div class="text-center py-6">
+                        <div class="w-20 h-20 rounded-full bg-purple-100 text-purple-600 text-4xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-indoNavy">Kuis Interaktif Selesai!</h3>
+                        <p class="text-sm text-slate-500 mt-1">Berikut adalah ringkasan hasil latihanmu:</p>
+
+                        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto my-6">
+                            <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200">
+                                <span class="text-xs text-slate-500 block">Skor Kuis</span>
+                                <span class="text-2xl font-extrabold text-purple-700">${score}</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                                <span class="text-xs text-slate-500 block">Benar</span>
+                                <span class="text-2xl font-extrabold text-emerald-600">${quizCorrect}</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-red-50 border border-red-200">
+                                <span class="text-xs text-slate-500 block">Salah</span>
+                                <span class="text-2xl font-extrabold text-indoRed">${wrong}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <button onclick="initQuiz()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm">Ulangi Kuis</button>
+                            <button onclick="navigateTo('dashboard')" class="px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs sm:text-sm shadow">Kembali ke Dashboard</button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            quizAnsweredCurrent = false;
+            const current = activeQuizList[quizIndex];
+            const progressPct = Math.round(((quizIndex) / activeQuizList.length) * 100);
+
+            container.innerHTML = `
+                <div class="mb-6">
+                    <div class="flex justify-between text-xs font-bold text-slate-500 mb-1.5">
+                        <span>Soal ${quizIndex + 1} dari ${activeQuizList.length}</span>
+                        <span>Progres: ${progressPct}%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-purple-600 transition-all duration-300" style="width: ${progressPct}%"></div>
+                    </div>
+                </div>
+
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-800 mb-5 leading-relaxed">${current.q}</h3>
+
+                <div class="space-y-3" id="quiz-options-list">
+                    ${current.opts.map((opt, idx) => `
+                        <button onclick="selectQuizOption(${idx})" class="quiz-opt-btn w-full p-4 rounded-2xl border-2 border-slate-200 hover:border-purple-500 text-left text-xs sm:text-sm font-bold text-slate-700 transition flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                            <span>${opt.text}</span>
+                        </button>
+                    `).join('')}
+                </div>
+
+                <div id="quiz-feedback-box" class="hidden mt-5 p-4 rounded-2xl text-xs sm:text-sm font-semibold"></div>
+
+                <div class="mt-6 flex justify-end">
+                    <button id="btn-next-quiz" onclick="nextQuizStep()" disabled class="px-6 py-3 rounded-xl bg-purple-600 text-white font-bold text-xs sm:text-sm disabled:opacity-40 transition">
+                        ${quizIndex === activeQuizList.length - 1 ? 'Lihat Hasil Kuis' : 'Soal Berikutnya'} <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function selectQuizOption(idx) {
+            if (quizAnsweredCurrent) return;
+            quizAnsweredCurrent = true;
+
+            const current = activeQuizList[quizIndex];
+            const chosen = current.opts[idx];
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+
+            buttons.forEach((btn, bIdx) => {
+                btn.disabled = true;
+                if (current.opts[bIdx].isCorrect) {
+                    btn.classList.remove('border-slate-200');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                } else if (bIdx === idx && !chosen.isCorrect) {
+                    btn.classList.remove('border-slate-200');
+                    btn.classList.add('border-indoRed', 'bg-red-50', 'text-indoRed');
+                }
+            });
+
+            const fb = document.getElementById('quiz-feedback-box');
+            fb.classList.remove('hidden');
+
+            if (chosen.isCorrect) {
+                quizCorrect++;
+                playSFX('correct');
+                fb.className = "mt-5 p-4 rounded-2xl text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-900";
+                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i> <strong>Jawaban Benar!</strong> ${current.exp}`;
+            } else {
+                playSFX('wrong');
+                fb.className = "mt-5 p-4 rounded-2xl text-xs sm:text-sm font-semibold bg-red-100 text-red-900";
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-indoRed mr-1.5"></i> <strong>Kurang Tepat.</strong> ${current.exp}`;
+            }
+
+            document.getElementById('btn-next-quiz').disabled = false;
+        }
+
+        function nextQuizStep() {
+            if (!quizAnsweredCurrent) {
+                showToast("Pilih jawaban terlebih dahulu sebelum melanjutkan!", "warning");
+                return;
+            }
+            quizIndex++;
+            renderQuizStep();
+        }
+
+        // =========================================================
+        // J. EVALUASI AKHIR (10 PG + 5 BENAR/SALAH + KONFETI)
+        // =========================================================
+        let evalAnswers = {};
+
+        function initEvaluation() {
+            evalAnswers = {};
+            const container = document.getElementById('evaluation-container');
+
+            container.innerHTML = `
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <h2 class="text-2xl font-extrabold text-indoNavy">Evaluasi Akhir Pembelajaran</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Terdiri dari <strong>10 Soal Pilihan Ganda</strong> dan <strong>5 Soal Benar / Salah</strong>. Jawab seluruh soal dengan teliti!</p>
+                </div>
+
+                <form id="eval-form" onsubmit="submitEvaluation(event)" class="space-y-6">
+                    ${evaluationQuestionsBank.map((item, idx) => `
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-lg bg-indoNavy text-white text-xs font-bold">No. ${idx + 1}</span>
+                                <span class="text-[11px] font-bold uppercase text-slate-400">${item.type === 'pg' ? 'Pilihan Ganda' : 'Benar / Salah'}</span>
+                            </div>
+                            <p class="text-sm font-bold text-slate-800 mb-3">${item.q}</p>
+                            <div class="grid grid-cols-1 ${item.type === 'bs' ? 'sm:grid-cols-2' : ''} gap-2">
+                                ${item.opts.map((opt, oIdx) => `
+                                    <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-orange-500 cursor-pointer text-xs sm:text-sm font-semibold text-slate-700">
+                                        <input type="radio" name="eval_q_${idx}" value="${oIdx}" required class="accent-orange-600 w-4 h-4">
+                                        <span>${item.type === 'pg' ? String.fromCharCode(65 + oIdx) + '. ' : ''}${opt}</span>
+                                    </label>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+
+                    <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-orange-600 to-indoRed text-white font-heading font-bold text-base shadow-lg hover:opacity-95 transition">
+                        Kumpulkan & Lihat Nilai Evaluasi
+                    </button>
+                </form>
+            `;
+        }
+
+        function submitEvaluation(e) {
+            e.preventDefault();
+            let correctCount = 0;
+            const total = evaluationQuestionsBank.length;
+            const userSelections = [];
+
+            evaluationQuestionsBank.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="eval_q_${idx}"]:checked`);
+                const val = selected ? Number(selected.value) : -1;
+                userSelections.push(val);
+                if (val === item.ans) correctCount++;
+            });
+
+            const wrongCount = total - correctCount;
+            // Rumus: Nilai = (Jumlah Jawaban Benar / Jumlah Seluruh Soal) x 100
+            const finalScore = Math.round((correctCount / total) * 100);
+
+            let category = "Perlu Bimbingan";
+            if (finalScore >= 90) category = "Sangat Baik (Istimewa)";
+            else if (finalScore >= 75) category = "Baik (Tuntas)";
+            else if (finalScore >= 60) category = "Cukup";
+
+            const today = new Date().toLocaleDateString('id-ID');
+            appState.evalResult = {
+                nilai: finalScore,
+                benar: correctCount,
+                salah: wrongCount,
+                kategori: category,
+                tanggal: today
+            };
+
+            // Simpan ke Google Spreadsheet
+            sendToGAS('saveEvaluation', {
+                studentId: appState.student.id,
+                nama: appState.student.nama,
+                kelas: appState.student.kelas,
+                nilai: finalScore,
+                kategori: category,
+                tanggal: today
+            });
+
+            // Efek Konfeti & Suara Kemenangan
+            playSFX('win');
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+            }
+
+            // Tampilkan Hasil & Pembahasan Lengkap
+            const container = document.getElementById('evaluation-container');
+            container.innerHTML = `
+                <div class="text-center border-b border-slate-200 pb-6 mb-6">
+                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">HASIL EVALUASI AKHIR</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-indoNavy mt-2">${appState.student.nama}</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Kelas ${appState.student.kelas} • Absen ${appState.student.absen}</p>
+
+                    <div class="my-6 inline-block px-10 py-6 rounded-3xl bg-gradient-to-br from-indoNavy to-indoBlue text-white shadow-xl">
+                        <span class="text-xs uppercase tracking-widest text-amber-300 font-bold block">Nilai Akhir Kamu</span>
+                        <span class="text-5xl sm:text-6xl font-extrabold text-indoGold my-1 block">${finalScore}</span>
+                        <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold">${category}</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 max-w-md mx-auto text-center">
+                        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+                            <span class="text-xs text-slate-500 block">Benar</span>
+                            <span class="text-xl font-extrabold text-emerald-600">${correctCount}</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-red-50 border border-red-200">
+                            <span class="text-xs text-slate-500 block">Salah</span>
+                            <span class="text-xl font-extrabold text-indoRed">${wrongCount}</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-blue-50 border border-blue-200">
+                            <span class="text-xs text-slate-500 block">Keberhasilan</span>
+                            <span class="text-xl font-extrabold text-indoBlue">${finalScore}%</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex flex-wrap justify-center gap-3">
+                        <button onclick="initEvaluation()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm">Ulangi Evaluasi</button>
+                        <button onclick="navigateTo('reflection')" class="px-6 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs sm:text-sm shadow">Lanjut ke Refleksi <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                    </div>
+                </div>
+
+                <!-- Pembahasan Jawaban -->
+                <h3 class="text-lg font-extrabold text-indoNavy mb-4">Pembahasan Soal Evaluasi</h3>
+                <div class="space-y-3">
+                    ${evaluationQuestionsBank.map((item, idx) => {
+                        const isRight = userSelections[idx] === item.ans;
+                        return `
+                            <div class="p-4 rounded-2xl border ${isRight ? 'bg-emerald-50/50 border-emerald-200' : 'bg-red-50/50 border-red-200'}">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-extrabold ${isRight ? 'text-emerald-700' : 'text-indoRed'}">
+                                        Soal ${idx + 1}: ${isRight ? 'Benar ✓' : 'Salah ✗'}
+                                    </span>
+                                    <span class="text-[11px] font-bold text-slate-500">Kunci: ${item.opts[item.ans]}</span>
+                                </div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-800 mb-1">${item.q}</p>
+                                <p class="text-xs text-slate-600">${item.exp}</p>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        // =========================================================
+        // K. REFLEKSI PEMBELAJARAN
+        // =========================================================
+        function loadReflectionForm() {
+            if (appState.reflection) {
+                document.getElementById('refl-q1').value = appState.reflection.q1;
+                document.getElementById('refl-q2').value = appState.reflection.q2;
+                document.getElementById('refl-q3').value = appState.reflection.q3;
+                document.getElementById('refl-q4').value = appState.reflection.q4;
+            }
+        }
+
+        function saveReflection(e) {
+            e.preventDefault();
+            const q1 = document.getElementById('refl-q1').value.trim();
+            const q2 = document.getElementById('refl-q2').value.trim();
+            const q3 = document.getElementById('refl-q3').value.trim();
+            const q4 = document.getElementById('refl-q4').value.trim();
+            const today = new Date().toLocaleDateString('id-ID');
+
+            appState.reflection = { q1, q2, q3, q4, tanggal: today };
+
+            const combinedText = `1) ${q1} | 2) ${q2} | 3) ${q3} | 4) ${q4}`;
+            sendToGAS('saveReflection', {
+                studentId: appState.student.id,
+                nama: appState.student.nama,
+                jawaban: combinedText,
+                tanggal: today
+            });
+
+            showToast("Jawaban refleksi berhasil disimpan!", "success");
+            navigateTo('report');
+        }
+
+        // =========================================================
+        // L. HALAMAN HASIL BELAJAR (RAPOR, CLOUD SYNC, DOCS, PDF)
+        // =========================================================
+        function renderReport() {
+            if (!appState.student) return;
+            document.getElementById('rep-date').textContent = appState.student.tanggal;
+            document.getElementById('rep-name').textContent = appState.student.nama;
+            document.getElementById('rep-class').textContent = appState.student.kelas;
+            document.getElementById('rep-absen').textContent = appState.student.absen;
+
+            const progPct = Math.round((appState.completedChapters.length / chaptersData.length) * 100);
+            const totalGame = appState.gameScores.timeline + appState.gameScores.tokoh + appState.gameScores.siapaAku;
+
+            document.getElementById('rep-prog').textContent = `${progPct}%`;
+            document.getElementById('rep-game').textContent = `${totalGame} Poin`;
+            document.getElementById('rep-quiz').textContent = appState.quizResult ? appState.quizResult.skor : 'Belum';
+            document.getElementById('rep-eval').textContent = appState.evalResult ? appState.evalResult.nilai : 'Belum';
+            document.getElementById('rep-cat').textContent = appState.evalResult ? appState.evalResult.kategori : 'Belum Dikerjakan';
+
+            const reflBox = document.getElementById('rep-reflection-box');
+            if (appState.reflection) {
+                reflBox.innerHTML = `
+                    <div><strong>1. Pengetahuan Baru:</strong><p class="mt-0.5">${appState.reflection.q1}</p></div>
+                    <div><strong>2. Tokoh Inspiratif:</strong><p class="mt-0.5">${appState.reflection.q2}</p></div>
+                    <div><strong>3. Pentingnya Menghargai Pendiri Bangsa:</strong><p class="mt-0.5">${appState.reflection.q3}</p></div>
+                    <div><strong>4. Penerapan Nilai Pancasila Sehari-hari:</strong><p class="mt-0.5">${appState.reflection.q4}</p></div>
+                `;
+            }
+        }
+
+        async function syncAllToCloud() {
+            if (!appState.student) return;
+            showToast("Menyimpan seluruh data hasil belajar ke Google Spreadsheet...", "info");
+            const payload = {
+                student: appState.student,
+                progressPct: Math.round((appState.completedChapters.length / chaptersData.length) * 100),
+                quiz: appState.quizResult,
+                evaluation: appState.evalResult,
+                reflection: appState.reflection,
+                gameTotal: appState.gameScores.timeline + appState.gameScores.tokoh + appState.gameScores.siapaAku
+            };
+            await sendToGAS('syncAll', payload, true);
+        }
+
+        async function generateGoogleDocReport() {
+            if (!appState.student) return;
+            showToast("Membuat dokumen laporan Google Docs di Google Drive...", "info");
+            const payload = {
+                student: appState.student,
+                progressPct: Math.round((appState.completedChapters.length / chaptersData.length) * 100),
+                quizScore: appState.quizResult ? appState.quizResult.skor : 0,
+                evalScore: appState.evalResult ? appState.evalResult.nilai : 0,
+                evalCategory: appState.evalResult ? appState.evalResult.kategori : 'Belum Dikerjakan',
+                reflection: appState.reflection
+            };
+            const res = await sendToGAS('createGoogleDoc', payload, true);
+            if (res && res.docUrl) {
+                showModal("Laporan Google Docs Berhasil Dibuat!", `Dokumen laporan atas nama ${appState.student.nama} telah tersimpan di Google Drive.`, "fa-file-word", "text-emerald-600 bg-emerald-100");
+            }
+        }
+
+        function downloadPDFReport() {
+            const element = document.getElementById('print-area');
+            const opt = {
+                margin: 0.5,
+                filename: `Laporan_Pancasila_${appState.student.nama.replace(/\s+/g, '_')}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+            showToast("Sedang menyiapkan file PDF...", "info");
+            html2pdf().set(opt).from(element).save();
+        }
+
+        // =========================================================
+        // KOMUNIKASI BACKEND GOOGLE APPS SCRIPT (FETCH API)
+        // =========================================================
+        async function sendToGAS(action, data, showFeedback = false) {
+            if (GAS_WEB_APP_URL.includes("GANTI_DENGAN_ID")) {
+                if (showFeedback) {
+                    showModal(
+                        "Mode Simulasi Lokal Aktif",
+                        "Data tersimpan di memori sesi browser. Untuk menyimpan secara permanen ke Google Spreadsheet & Google Docs, silakan pasang URL Web App Google Apps Script pada konfigurasi Dashboard Guru.",
+                        "fa-cloud",
+                        "text-indoBlue bg-blue-100"
+                    );
+                }
+                return null;
+            }
+
+            try {
+                const response = await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: action, payload: data })
+                });
+                const result = await response.json();
+                if (result.status === 'success') {
+                    if (showFeedback) showToast("Data berhasil tersimpan ke Google Cloud!", "success");
+                    return result;
+                } else {
+                    if (showFeedback) showToast("Gagal menyimpan ke server: " + result.message, "error");
+                    return null;
+                }
+            } catch (err) {
+                if (showFeedback) showToast("Koneksi ke Google Apps Script gagal. Periksa internet atau URL Web App.", "error");
+                return null;
+            }
+        }
+
+        // =========================================================
+        // PORTAL GURU / ADMIN DASHBOARD
+        // =========================================================
+        let adminCachedStudents = [];
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('admin-user').value.trim();
+            const pass = document.getElementById('admin-pass').value.trim();
+
+            // Verifikasi via GAS jika terhubung, atau fallback demo lokal yang aman
+            if (!GAS_WEB_APP_URL.includes("GANTI_DENGAN_ID")) {
+                const res = await sendToGAS('adminLogin', { user, pass });
+                if (res && res.authenticated) {
+                    navigateTo('admin-dashboard');
+                    fetchAdminData();
+                    return;
+                }
+            }
+
+            if (user === 'guru' && pass === 'pancasila1945') {
+                showToast("Login Guru berhasil!", "success");
+                navigateTo('admin-dashboard');
+                fetchAdminData();
+            } else {
+                showToast("Username atau kata sandi salah!", "error");
+            }
+        }
+
+        async function fetchAdminData() {
+            // Data contoh jika GAS belum disambungkan, atau ambil dari GAS
+            adminCachedStudents = [
+                { nama: "Ahmad Rizky Pratama", kelas: "VII-A", absen: "01", progres: "100%", kuis: 93, evaluasi: 93, kategori: "Sangat Baik", refleksi: "Saya belajar tentang pentingnya musyawarah Panitia Sembilan." },
+                { nama: "Siti Nurhaliza", kelas: "VII-B", absen: "14", progres: "80%", kuis: 87, evaluasi: 80, kategori: "Baik (Tuntas)", refleksi: "Ir. Soekarno dan Moh. Hatta sangat menginspirasi saya." }
+            ];
+
+            if (!GAS_WEB_APP_URL.includes("GANTI_DENGAN_ID")) {
+                try {
+                    const resp = await fetch(`${GAS_WEB_APP_URL}?action=getAdminSummary`);
+                    const json = await resp.json();
+                    if (json.status === 'success' && json.data) {
+                        adminCachedStudents = json.data;
+                    }
+                } catch (e) {}
+            }
+            switchAdminTab('students');
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(btn => {
+                btn.className = "admin-tab px-4 py-2.5 rounded-xl bg-white text-slate-700 font-bold text-xs border border-slate-200";
+            });
+            const activeBtn = document.getElementById(`tab-admin-${tab}`);
+            if (activeBtn) activeBtn.className = "admin-tab px-4 py-2.5 rounded-xl bg-indoRed text-white font-bold text-xs shadow";
+
+            const box = document.getElementById('admin-tab-content');
+
+            if (tab === 'students') {
+                box.innerHTML = `
+                    <h3 class="text-lg font-extrabold text-indoNavy mb-4">Rekapitulasi Hasil Belajar Siswa</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                                    <th class="p-3">Nama Siswa</th>
+                                    <th class="p-3">Kelas</th>
+                                    <th class="p-3">Progres</th>
+                                    <th class="p-3">Kuis</th>
+                                    <th class="p-3">Evaluasi</th>
+                                    <th class="p-3">Kategori</th>
+                                    <th class="p-3">Refleksi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${adminCachedStudents.map(s => `
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-bold text-slate-800">${s.nama}</td>
+                                        <td class="p-3">${s.kelas}</td>
+                                        <td class="p-3 font-semibold text-indoBlue">${s.progres}</td>
+                                        <td class="p-3 font-bold">${s.kuis}</td>
+                                        <td class="p-3 font-extrabold text-indoRed">${s.evaluasi}</td>
+                                        <td class="p-3"><span class="px-2 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">${s.kategori}</span></td>
+                                        <td class="p-3 text-xs text-slate-600 max-w-xs truncate">${s.refleksi}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else if (tab === 'videos') {
+                box.innerHTML = `
+                    <h3 class="text-lg font-extrabold text-indoNavy mb-3">Kelola Tautan Video Pembelajaran</h3>
+                    <form onsubmit="addAdminVideo(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                        <input type="text" id="new-vid-title" required placeholder="Judul Video" class="p-3 rounded-xl border border-slate-300 text-xs">
+                        <input type="url" id="new-vid-url" required placeholder="URL Embed YouTube (https://www.youtube.com/embed/...)" class="p-3 rounded-xl border border-slate-300 text-xs">
+                        <button type="submit" class="px-4 py-3 rounded-xl bg-indoBlue text-white font-bold text-xs">Tambah Video</button>
+                    </form>
+                    <div class="space-y-2">
+                        ${videosData.map((v, i) => `
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                <div><strong>${v.title}</strong><span class="block text-slate-400">${v.embedUrl}</span></div>
+                                <button onclick="deleteAdminVideo(${i})" class="text-indoRed font-bold px-3 py-1 hover:bg-red-50 rounded-lg">Hapus</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (tab === 'questions') {
+                box.innerHTML = `
+                    <h3 class="text-lg font-extrabold text-indoNavy mb-3">Kelola Bank Soal Kuis (${quizQuestionsBank.length} Soal)</h3>
+                    <form onsubmit="addAdminQuestion(event)" class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-5">
+                        <input type="text" id="nq-text" required placeholder="Tulis pertanyaan kuis baru..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <input type="text" id="nq-a" required placeholder="Pilihan A" class="p-2 rounded-xl border border-slate-300 text-xs">
+                            <input type="text" id="nq-b" required placeholder="Pilihan B" class="p-2 rounded-xl border border-slate-300 text-xs">
+                            <input type="text" id="nq-c" required placeholder="Pilihan C" class="p-2 rounded-xl border border-slate-300 text-xs">
+                            <input type="text" id="nq-d" required placeholder="Pilihan D" class="p-2 rounded-xl border border-slate-300 text-xs">
+                        </div>
+                        <div class="flex gap-3">
+                            <select id="nq-ans" class="p-2 rounded-xl border border-slate-300 text-xs font-bold">
+                                <option value="0">Kunci: A</option>
+                                <option value="1">Kunci: B</option>
+                                <option value="2">Kunci: C</option>
+                                <option value="3">Kunci: D</option>
+                            </select>
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs">Tambah Soal ke Kuis</button>
+                        </div>
+                    </form>
+                    <p class="text-xs text-slate-500">Total soal aktif di bank kuis saat ini: <strong>${quizQuestionsBank.length} soal</strong>.</p>
+                `;
+            } else if (tab === 'config') {
+                box.innerHTML = `
+                    <h3 class="text-lg font-extrabold text-indoNavy mb-2">Konfigurasi Koneksi Google Apps Script</h3>
+                    <p class="text-xs text-slate-500 mb-4">Tempelkan URL Web App dari Google Apps Script Anda agar seluruh data siswa tersimpan otomatis ke Google Spreadsheet & Google Docs.</p>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="url" id="gas-url-input" value="${GAS_WEB_APP_URL}" class="flex-grow p-3 rounded-xl border border-slate-300 text-xs font-mono">
+                        <button onclick="saveGasUrl()" class="px-5 py-3 rounded-xl bg-indoNavy text-white font-bold text-xs">Simpan URL</button>
+                    </div>
+                `;
+            }
+        }
+
+        function addAdminVideo(e) {
+            e.preventDefault();
+            videosData.push({
+                id: 'v' + Date.now(),
+                title: document.getElementById('new-vid-title').value,
+                desc: 'Video pembelajaran tambahan dari guru.',
+                embedUrl: document.getElementById('new-vid-url').value
+            });
+            showToast("Video berhasil ditambahkan!", "success");
+            switchAdminTab('videos');
+        }
+
+        function deleteAdminVideo(idx) {
+            videosData.splice(idx, 1);
+            switchAdminTab('videos');
+        }
+
+        function addAdminQuestion(e) {
+            e.preventDefault();
+            quizQuestionsBank.push({
+                q: document.getElementById('nq-text').value,
+                opts: [
+                    document.getElementById('nq-a').value,
+                    document.getElementById('nq-b').value,
+                    document.getElementById('nq-c').value,
+                    document.getElementById('nq-d').value
+                ],
+                ans: Number(document.getElementById('nq-ans').value),
+                exp: "Soal tambahan dari Bapak/Ibu Guru."
+            });
+            showToast("Soal baru berhasil ditambahkan ke bank kuis!", "success");
+            switchAdminTab('questions');
+        }
+
+        function saveGasUrl() {
+            GAS_WEB_APP_URL = document.getElementById('gas-url-input').value.trim();
+            showToast("URL Google Apps Script diperbarui!", "success");
+        }
+    </script>
+</body>
+</html>
